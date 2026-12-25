@@ -1,0 +1,10 @@
+build*/
+.venv/
+data/
+models/
+artifacts/
+*.so
+__pycache__/
+*.pyc
+.pytest_cache/
+results/raw/*.idx
