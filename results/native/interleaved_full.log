@@ -1,0 +1,71 @@
+built ('atlas', 16, 100) in 15.0s
+built ('atlas', 16, 200) in 27.4s
+built ('faiss', 32, 200) in 49.8s
+built ('faiss', 16, 200) in 40.4s
+{"target": 0.9, "engine": "atlas", "M": 16, "efc": 100, "ef": 32, "recall_val": 0.9208000000000001, "recall_test": 0.9066000000000001, "p50_us": 69.542, "p99_us": 127.84383999999999, "n_latency": 2000, "qps_t1": 14916.342624538305, "qps_t8": 95618.99806948754, "build_s_1thread": 14.978764915998909, "index_rss_bytes": 178388992, "bytes_per_vector": 1694.38802}
+{"target": 0.9, "engine": "faiss", "M": 32, "efc": 200, "ef": 16, "recall_val": 0.9102, "recall_test": 0.8976000000000001, "p50_us": 75.312, "p99_us": 157.72190999999998, "n_latency": 2000, "qps_t1": 14000.51320629814, "qps_t8": 63544.66548836343, "build_s_1thread": 49.76547162499628, "index_rss_bytes": 225280000, "bytes_per_vector": 1808.20834}
+{"target": 0.95, "engine": "atlas", "M": 16, "efc": 100, "ef": 64, "recall_val": 0.9514, "recall_test": 0.9448, "p50_us": 127.959, "p99_us": 210.08633, "n_latency": 2000, "qps_t1": 8236.726253611261, "qps_t8": 40938.47556320267, "build_s_1thread": 14.978764915998909, "index_rss_bytes": 178388992, "bytes_per_vector": 1694.38802}
+{"target": 0.95, "engine": "faiss", "M": 32, "efc": 200, "ef": 32, "recall_val": 0.9592, "recall_test": 0.9519000000000001, "p50_us": 134.792, "p99_us": 248.80641999999997, "n_latency": 2000, "qps_t1": 7099.567744095468, "qps_t8": 28547.72944281347, "build_s_1thread": 49.76547162499628, "index_rss_bytes": 225280000, "bytes_per_vector": 1808.20834}
+{"target": 0.99, "engine": "atlas", "M": 16, "efc": 200, "ef": 256, "recall_val": 0.991, "recall_test": 0.9891, "p50_us": 438.08349999999996, "p99_us": 711.1083399999998, "n_latency": 2000, "qps_t1": 2269.666874556838, "qps_t8": 13309.106525735882, "build_s_1thread": 27.415416042000288, "index_rss_bytes": 178438144, "bytes_per_vector": 1694.38802}
+{"target": 0.99, "engine": "faiss", "M": 16, "efc": 200, "ef": 256, "recall_val": 0.9904000000000001, "recall_test": 0.9885, "p50_us": 627.9165, "p99_us": 1018.89041, "n_latency": 2000, "qps_t1": 1507.111400093618, "qps_t8": 7283.335013312121, "build_s_1thread": 40.36269641699619, "index_rss_bytes": 212647936, "bytes_per_vector": 1680.33274}
+{
+  "config": {
+    "M": 16,
+    "efc": 100,
+    "ef": 64,
+    "recall_val": 0.9514
+  },
+  "test_queries": 1000,
+  "queries_with_lost_useful_product": 43,
+  "useful_in_exact_top10": 4542,
+  "useful_lost_by_ann": 122,
+  "share_of_useful_lost": 0.02686041391457508,
+  "examples": [
+    {
+      "qid": "qcd9545f2d6",
+      "query": "airpods pro soft tips",
+      "missed": [
+        {
+          "key": "us:B085HHBW67",
+          "label": "E",
+          "title": "Compatible with Airpods Pro Tips,Replacement Ear Tips Soft Silicone Headphone eartips for Airpods Pr",
+          "exact_rank": 1
+        },
+        {
+          "key": "us:B0858RXRWL",
+          "label": "E",
+          "title": "Rayker Ear Tips Replacement for Airpods Pro Headphones, [Fit in case] Silicon Earbud Covers Eartips ",
+          "exact_rank": 2
+        },
+        {
+          "key": "us:B07XSRVBKN",
+          "label": "S",
+          "title": "Comply SoftCONNECT Soft Foam Replacement Earphone Tips for Apple AirPods (Gen. 1 & 2), Apple Earpods",
+          "exact_rank": 4
+        },
+        {
+          "key": "us:B083XXM9W1",
+          "label": "E",
+          "title": "BENPAO Airpods Pro Ear Tips, Memory Foam Earbuds Airpods 3 Eartips, Non-Slip Soft Protective Ear Hoo",
+          "exact_rank": 5
+        },
+        {
+          "key": "us:B083DJ1JJC",
+          "label": "E",
+          "title": "Ngaantyun Replacement Eartips Premium Memory Slow Rebound Foam Ear Tips Noise Reducing Earbud Tips C",
+          "exact_rank": 6
+        },
+        {
+          "key": "us:B082Y7D4D8",
+          "label": "E",
+          "title": "HATALKIN Ear Tips Compatible with AirPods Pro Eartips, Anti Slip Headphones Replacement Earbuds Soft",
+          "exact_rank": 7
+        },
+        {
+          "key": "us:B0836M615C",
+          "label": "E",
+          "title": "ALXCD Ear Tips Replacement for AirPods Pro Headphone, Small/Medium/Large 3 Pairs Silicone Earbud Tip",
+          "exact_rank": 8
+        },
+        {
+          "key": "us:B
