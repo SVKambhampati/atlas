@@ -14,6 +14,7 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 
 from common import PLANS, ROOT
 from atlas import config, manifest
+from atlas.planner.policies import _FastTrees
 from atlas.planner.features import LOAD_FEATURES, QUERY_FEATURES
 
 
@@ -65,14 +66,16 @@ def main():
         report["latency"][plan] = {"n_fit": len(fit), "n_eval": len(ev), "p95_coverage": float((ev.service_ms <= p).mean()),
                                    "mae_ms": float(np.abs(p - ev.service_ms).mean()),
                                    "median_service_ms": float(ev.service_ms.median())}
-    # Planner overhead: time for one full decision's model evaluations (all plans).
-    row = tr.iloc[:1][X]
+    # Planner overhead: one decision's model evaluations (all plans) on the runtime path (_FastTrees).
+    fq = {p: _FastTrees(quality[p]) for p in PLANS}
+    fl = {p: _FastTrees(latency[p]) for p in PLANS}
+    row = tr.iloc[0][X].astype(float).tolist()
     t0 = time.perf_counter()
-    for _ in range(200):
+    for _ in range(2000):
         for plan in PLANS:
-            quality[plan].predict(row[QUERY_FEATURES])
-            latency[plan].predict(row)
-    report["planner_overhead_ms_per_decision"] = (time.perf_counter() - t0) * 1e3 / 200
+            fq[plan](row[:len(QUERY_FEATURES)])
+            fl[plan](row)
+    report["planner_overhead_ms_per_decision"] = (time.perf_counter() - t0) * 1e3 / 2000
 
     with open(cfg["dir"] / "planner.pkl", "wb") as fh:
         pickle.dump({"quality": quality, "latency": latency, "mean_quality": mean_quality,

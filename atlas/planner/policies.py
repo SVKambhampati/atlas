@@ -76,6 +76,28 @@ class Heuristic:
         return Decision(chosen, reason + (" (overloaded)" if self.overloaded else ""), self.name, preds)
 
 
+class _FastTrees:
+    """Single-row evaluation of a fitted numeric HistGradientBoostingRegressor (identity link).
+    sklearn's predict() costs ~0.8 ms/call in input validation + OpenMP spin-up, which would make
+    the planner itself a large slice of a 100 ms deadline; this walks the same trees in ~tens of us."""
+
+    def __init__(self, model):
+        self.base = float(np.ravel(model._baseline_prediction)[0])
+        self.trees = [[tuple(n) for n in t[0].nodes[["value", "feature_idx", "num_threshold", "missing_go_to_left",
+                                                     "left", "right", "is_leaf"]].tolist()]
+                      for t in model._predictors]
+
+    def __call__(self, x):
+        out = self.base
+        for nodes in self.trees:
+            n = nodes[0]
+            while not n[6]:
+                v = x[n[1]]
+                n = nodes[n[4] if (n[3] if v != v else v <= n[2]) else n[5]]
+            out += n[0]
+        return out
+
+
 class Learned:
     """Per-plan relevance regressors on query features + per-plan p95 quantile service-time models on
     query+load features (HistGradientBoosting). Falls back to the heuristic when models are missing
@@ -89,6 +111,8 @@ class Learned:
             with open(path, "rb") as fh:
                 m = pickle.load(fh)
             self.quality, self.latency, self.mean_quality = m["quality"], m["latency"], m["mean_quality"]
+            self.fq = {k: _FastTrees(v) for k, v in self.quality.items()}
+            self.fl = {k: _FastTrees(v) for k, v in self.latency.items()}
         except (FileNotFoundError, KeyError, pickle.UnpicklingError):
             self.quality = None
         if not use_load and not use_query:
@@ -109,11 +133,12 @@ class Learned:
             d = self.heuristic.choose(f, stats)
             d.reason, d.policy = "stale load features -> heuristic: " + d.reason, self.name
             return d
-        xq, xl = self._x(f, False)[:, :len(QUERY_FEATURES)], self._x(f, True)
+        xl = self._x(f, True)[0].tolist()
+        xq = xl[:len(QUERY_FEATURES)]
         preds = {}
         for plan in self.latency:
-            qual = float(self.quality[plan].predict(xq)[0]) if self.use_query else self.mean_quality[plan]
-            lat = float(self.latency[plan].predict(xl)[0])
+            qual = self.fq[plan](xq) if self.use_query else self.mean_quality[plan]
+            lat = self.fl[plan](xl)
             if not self.use_load:  # ablation: no load features -> fall back to the rolling estimate
                 lat = max(lat, stats.p95(plan))
             ok = lat <= f["remaining_ms"]

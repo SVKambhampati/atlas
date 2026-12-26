@@ -1,0 +1,34 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7051.99it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 7943.76it/s]
+rate 10.0: 411 requests, cpu 0.31 cores, lag p99 0.68ms
+rate 26.0: 1052 requests, cpu 0.74 cores, lag p99 1.49ms
+rate 50.0: 2001 requests, cpu 1.29 cores, lag p99 1.21ms
+rate 90.0: 3614 requests, cpu 2.74 cores, lag p99 1.79ms
+rate 150.0: 6061 requests, cpu 3.70 cores, lag p99 6.11ms
+                      count         50%         95%
+rate  plan                                         
+10.0  dense_fast       76.0   15.530896   24.783927
+      exact_lexical    98.0    1.411813    5.251421
+      hybrid_full      76.0   16.923522   24.783854
+      hybrid_light     83.0   16.777334   26.748938
+      hybrid_rerank    78.0   79.332291  118.313431
+26.0  dense_fast      201.0   11.913292   20.164625
+      exact_lexical   208.0    0.625917    2.120231
+      hybrid_full     198.0   12.407167   21.957269
+      hybrid_light    215.0   11.778459   25.590479
+      hybrid_rerank   230.0   72.490979  115.021502
+50.0  dense_fast      421.0   11.514834   22.455000
+      exact_lexical   398.0    0.639729    1.825036
+      hybrid_full     404.0   12.522666   25.529352
+      hybrid_light    380.0   11.841333   23.667794
+      hybrid_rerank   398.0   72.790437  107.616781
+90.0  dense_fast      693.0   17.100500   26.580966
+      exact_lexical   704.0    0.706562    2.245064
+      hybrid_full     729.0   19.244750   29.162383
+      hybrid_light    766.0   17.909187   27.490406
+      hybrid_rerank   722.0   94.873126  129.852916
+150.0 dense_fast     1219.0   21.079042   30.842992
+      exact_lexical  1191.0    0.799083    2.627437
+      hybrid_full    1192.0   22.709979   31.736906
+      hybrid_light   1241.0   22.212292   30.803291
+      hybrid_rerank  1218.0  105.886708  160.864344

@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-25T23:56:00",
+  "source": {
+    "commit": "3ccc9fe9403706fb5aabff4ec3ff2e51ccc2400b",
+    "dirty": true,
+    "source_sha1": "5146a11ddaa1c15e6550108477f1bae5e6b5ce60"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "os": "macOS-27.2-arm64-arm-64bit",
+    "cpu": "Apple M2 Pro",
+    "cores": 10,
+    "mem_bytes": "17179869184",
+    "python": "3.12.15"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "faiss-cpu": "1.16.1",
+    "torch": "2.16.0",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.27.1",
+    "tantivy": "0.27.0",
+    "scikit-learn": "1.10.0",
+    "fastapi": "0.168.5",
+    "atlas_simd": "neon"
+  },
+  "build": {
+    "ATLAS_AVX2": "OFF",
+    "ATLAS_SANITIZE": "OFF",
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+    "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+    "CMAKE_CXX_FLAGS_RELEASE-ADVANCED": "1"
+  },
+  "config": "full",
+  "model": "sklearn HistGradientBoostingRegressor",
+  "quality_target": "unloaded NDCG@10 on train queries",
+  "latency_target": "p95 service ms from traces"
+}

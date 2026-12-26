@@ -1,0 +1,82 @@
+/Users/shreyaskambhampati/Library/Application Support/Claude/scratch-workspaces/b0503915-b85d-4e41-92d8-c2e1d1c758cc/02812373-138d-4a58-874b-33e46fa50871/scratch-2026-12-25-3ee3ad/experiments/train_planner.py:50: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  "ndcg_of_choice": float(got.mean()), "ndcg_oracle": float(piv.max(1).mean()),
+{
+  "quality": {
+    "exact_lexical": {
+      "val_mae": 0.23830669490698284,
+      "val_mae_mean_baseline": 0.2546071085455208,
+      "val_corr": 0.2772908917704769
+    },
+    "dense_fast": {
+      "val_mae": 0.2498340613579731,
+      "val_mae_mean_baseline": 0.2661883734349989,
+      "val_corr": 0.26678700508139197
+    },
+    "hybrid_light": {
+      "val_mae": 0.24449989421241033,
+      "val_mae_mean_baseline": 0.24996243648032734,
+      "val_corr": 0.22875261570660527
+    },
+    "hybrid_full": {
+      "val_mae": 0.23943431729208658,
+      "val_mae_mean_baseline": 0.250465747393347,
+      "val_corr": 0.26464033472167964
+    },
+    "hybrid_rerank": {
+      "val_mae": 0.2319947384779549,
+      "val_mae_mean_baseline": 0.2431844186382042,
+      "val_corr": 0.2525448190124121
+    },
+    "val_choice": {
+      "ndcg_of_choice": 0.5332001824861448,
+      "ndcg_oracle": 0.6176582036759266,
+      "ndcg_best_fixed": 0.5494428073491899,
+      "best_fixed": "hybrid_rerank",
+      "choice_distribution": {
+        "hybrid_rerank": 232,
+        "dense_fast": 132,
+        "hybrid_light": 57,
+        "hybrid_full": 56,
+        "exact_lexical": 23
+      }
+    }
+  },
+  "latency": {
+    "exact_lexical": {
+      "n_fit": 1948,
+      "n_eval": 651,
+      "p95_coverage": 0.9109062980030722,
+      "mae_ms": 1.116995881448666,
+      "median_service_ms": 0.7901249996393744
+    },
+    "dense_fast": {
+      "n_fit": 1942,
+      "n_eval": 668,
+      "p95_coverage": 0.8967065868263473,
+      "mae_ms": 8.674924331116737,
+      "median_service_ms": 17.596334000018032
+    },
+    "hybrid_light": {
+      "n_fit": 2006,
+      "n_eval": 679,
+      "p95_coverage": 0.9057437407952872,
+      "mae_ms": 8.473721800699861,
+      "median_service_ms": 18.984499999987747
+    },
+    "hybrid_full": {
+      "n_fit": 1901,
+      "n_eval": 698,
+      "p95_coverage": 0.9169054441260746,
+      "mae_ms": 9.832410344707554,
+      "median_service_ms": 19.42604200007736
+    },
+    "hybrid_rerank": {
+      "n_fit": 1999,
+      "n_eval": 647,
+      "p95_coverage": 0.910355486862442,
+      "mae_ms": 33.38806751580693,
+      "median_service_ms": 96.77124999961961
+    }
+  },
+  "planner_overhead_ms_per_decision": 0.5899290000002111
+}
