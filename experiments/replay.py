@@ -120,7 +120,7 @@ def slim(recs, run_meta):
                      "queue_ms": r.get("queue_ms"), "service_ms": r.get("service_ms"), "planning_ms": r.get("planning_ms"),
                      "fallback": r.get("fallback"), "top": json.dumps(r.get("top") or []),
                      "stage_ms": json.dumps(r.get("stage_ms") or {}), "features": json.dumps(r.get("features") or {}),
-                     "decision_reason": d.get("reason"), "predictions": json.dumps(d.get("predictions") or {})})
+                     "decision_reason": d.get("reason"), "predictions": json.dumps(d.get("predictions") or {}, default=lambda o: o.item())})
     return rows
 
 

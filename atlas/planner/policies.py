@@ -141,7 +141,7 @@ class Learned:
             lat = self.fl[plan](xl)
             if not self.use_load:  # ablation: no load features -> fall back to the rolling estimate
                 lat = max(lat, stats.p95(plan))
-            ok = lat <= f["remaining_ms"]
+            ok = bool(lat <= f["remaining_ms"])
             preds[plan] = {"quality": qual, "latency_p95_ms": lat, "eligible": ok,
                            "why": None if ok else "predicted p95 exceeds remaining deadline"}
         elig = [p for p in preds if preds[p]["eligible"]]

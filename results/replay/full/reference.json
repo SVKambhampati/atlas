@@ -1,0 +1,224 @@
+{
+  "reference": "exact_lexical",
+  "why": "highest validation NDCG among plans with miss rate <= 0.01",
+  "feasible": [
+    "exact_lexical"
+  ],
+  "max_miss": 0.01,
+  "best_deadline_aware_fixed_on_val": "exact_lexical",
+  "val_runs": {
+    "exact_lexical": {
+      "offered": 3657,
+      "offered_qps": 69.04240624106119,
+      "completed_qps": 69.04240624106119,
+      "goodput_qps": 69.04240624106119,
+      "ok": 3657,
+      "late": 0,
+      "rejected": 0,
+      "errors": 0,
+      "timeout_rate": 0.0,
+      "rejection_rate": 0.0,
+      "error_rate": 0.0,
+      "deadline_miss_rate": 0.0,
+      "fallback_rate": 0.0,
+      "plans": {
+        "exact_lexical": 3657
+      },
+      "p50_ms": 0.9865171468845801,
+      "p95_ms": 3.066688082435576,
+      "p99_ms": 5.812802153577659,
+      "queue_ms_mean": 0.3354485382215449,
+      "planning_ms_mean": 0.09410442138307346,
+      "queue_depth_max": 1,
+      "stage_ms_mean": {
+        "lexical": 0.7808247694860635,
+        "fusion": 0.03268756002279107
+      },
+      "wall_s": 52.99638620900032,
+      "cpu_s": 3.7794060000000007,
+      "cpu_util_cores": 0.07131440972400016,
+      "peak_rss_bytes": 1064763392,
+      "sched_lag_ms_p50": 0.21826304191563395,
+      "sched_lag_ms_p99": 0.538704136179149,
+      "sched_lag_ms_max": 54.966785076430824,
+      "abandoned": {},
+      "ndcg_completed": 0.4395218625005394,
+      "ndcg_deadline_aware": 0.4395218625005394,
+      "ndcg_deadline_aware_unique": 0.4376734574674495
+    },
+    "dense_fast": {
+      "offered": 3657,
+      "offered_qps": 69.04240624106119,
+      "completed_qps": 68.64593631186723,
+      "goodput_qps": 59.28169417471483,
+      "ok": 3140,
+      "late": 496,
+      "rejected": 21,
+      "errors": 0,
+      "timeout_rate": 0.13563029805851792,
+      "rejection_rate": 0.005742411812961444,
+      "error_rate": 0.0,
+      "deadline_miss_rate": 0.14137270987147935,
+      "fallback_rate": 0.38943894389438943,
+      "plans": {
+        "dense_fast": 3636
+      },
+      "p50_ms": 33.57946613732565,
+      "p95_ms": 104.62304854945614,
+      "p99_ms": 106.81495428577819,
+      "queue_ms_mean": 31.396747095996524,
+      "planning_ms_mean": 0.08077696617311302,
+      "queue_depth_max": 32,
+      "stage_ms_mean": {
+        "lexical": 1.9316957718899308,
+        "fusion": 0.03349804428563173,
+        "embed": 16.99608236891878,
+        "ann": 0.25871380945945194
+      },
+      "wall_s": 53.02040487500017,
+      "cpu_s": 37.417257,
+      "cpu_util_cores": 0.7057142827976166,
+      "peak_rss_bytes": 1064763392,
+      "sched_lag_ms_p50": 0.28720451655317447,
+      "sched_lag_ms_p99": 1.6780205002942243,
+      "sched_lag_ms_max": 11.242535435485479,
+      "abandoned": {
+        "dense": 466
+      },
+      "ndcg_completed": 0.4894076902458347,
+      "ndcg_deadline_aware": 0.4231317532047663,
+      "ndcg_deadline_aware_unique": 0.4210968121702913
+    },
+    "hybrid_light": {
+      "offered": 3657,
+      "offered_qps": 69.04240624106119,
+      "completed_qps": 69.00464720018557,
+      "goodput_qps": 58.488754316326926,
+      "ok": 3098,
+      "late": 557,
+      "rejected": 2,
+      "errors": 0,
+      "timeout_rate": 0.15231063713426304,
+      "rejection_rate": 0.0005468963631391851,
+      "error_rate": 0.0,
+      "deadline_miss_rate": 0.15285753349740225,
+      "fallback_rate": 0.3835841313269494,
+      "plans": {
+        "hybrid_light": 3655
+      },
+      "p50_ms": 39.151711734575656,
+      "p95_ms": 102.5799658588312,
+      "p99_ms": 104.43222578019231,
+      "queue_ms_mean": 33.297043759056805,
+      "planning_ms_mean": 0.06960873187195984,
+      "queue_depth_max": 32,
+      "stage_ms_mean": {
+        "lexical": 2.3143171584126794,
+        "embed": 16.316894642699268,
+        "ann": 0.2696423382164725,
+        "fusion": 0.06273386620997805
+      },
+      "wall_s": 53.0182258750001,
+      "cpu_s": 37.785822,
+      "cpu_util_cores": 0.7126949530353355,
+      "peak_rss_bytes": 1064763392,
+      "sched_lag_ms_p50": 0.2916243729487178,
+      "sched_lag_ms_p99": 1.5772582379395326,
+      "sched_lag_ms_max": 41.50498176113615,
+      "abandoned": {
+        "dense": 517
+      },
+      "ndcg_completed": 0.48789694095466063,
+      "ndcg_deadline_aware": 0.4224109019929641,
+      "ndcg_deadline_aware_unique": 0.41873741164888295
+    },
+    "hybrid_full": {
+      "offered": 3657,
+      "offered_qps": 69.04240624106119,
+      "completed_qps": 68.77809295493188,
+      "goodput_qps": 50.918066620766204,
+      "ok": 2697,
+      "late": 946,
+      "rejected": 14,
+      "errors": 0,
+      "timeout_rate": 0.2586819797648346,
+      "rejection_rate": 0.0038282745419742957,
+      "error_rate": 0.0,
+      "deadline_miss_rate": 0.26251025430680885,
+      "fallback_rate": 0.5446060938786714,
+      "plans": {
+        "hybrid_full": 3643
+      },
+      "p50_ms": 74.76468178901996,
+      "p95_ms": 104.06478298937145,
+      "p99_ms": 106.19322858001397,
+      "queue_ms_mean": 44.03176461520445,
+      "planning_ms_mean": 0.06621991792892491,
+      "queue_depth_max": 33,
+      "stage_ms_mean": {
+        "lexical": 5.416598416140859,
+        "embed": 13.72117579023101,
+        "ann": 0.4745483930116919,
+        "fusion": 0.18336504502068834
+      },
+      "wall_s": 53.041192624999894,
+      "cpu_s": 39.23112,
+      "cpu_util_cores": 0.7396349527312326,
+      "peak_rss_bytes": 1064763392,
+      "sched_lag_ms_p50": 0.3070381703764724,
+      "sched_lag_ms_p99": 1.7638970754342156,
+      "sched_lag_ms_max": 19.89766183805841,
+      "abandoned": {
+        "dense": 824
+      },
+      "ndcg_completed": 0.4762417266992602,
+      "ndcg_deadline_aware": 0.357696889455772,
+      "ndcg_deadline_aware_unique": 0.3558431779028378
+    },
+    "hybrid_rerank": {
+      "offered": 3657,
+      "offered_qps": 69.04240624106119,
+      "completed_qps": 68.60817727099162,
+      "goodput_qps": 51.08798230470647,
+      "ok": 2706,
+      "late": 928,
+      "rejected": 23,
+      "errors": 0,
+      "timeout_rate": 0.2537599124965819,
+      "rejection_rate": 0.006289308176100629,
+      "error_rate": 0.0,
+      "deadline_miss_rate": 0.26004922067268255,
+      "fallback_rate": 0.9988992845349477,
+      "plans": {
+        "hybrid_rerank": 3634
+      },
+      "p50_ms": 71.8330165802854,
+      "p95_ms": 103.9938474351402,
+      "p99_ms": 106.15514892218016,
+      "queue_ms_mean": 43.55737226531379,
+      "planning_ms_mean": 0.06600965575128487,
+      "queue_depth_max": 33,
+      "stage_ms_mean": {
+        "lexical": 5.308094331593529,
+        "embed": 13.450601168823436,
+        "ann": 0.4374777417561906,
+        "fusion": 0.24504116400817974,
+        "rerank": 491.9851459999336
+      },
+      "wall_s": 53.03093420800042,
+      "cpu_s": 39.827830999999996,
+      "cpu_util_cores": 0.751030159939959,
+      "peak_rss_bytes": 1064763392,
+      "sched_lag_ms_p50": 0.3079712159888004,
+      "sched_lag_ms_p99": 2.01094790885691,
+      "sched_lag_ms_max": 194.24426290561314,
+      "abandoned": {
+        "dense": 779
+      },
+      "ndcg_completed": 0.4774664420823996,
+      "ndcg_deadline_aware": 0.36329884093422044,
+      "ndcg_deadline_aware_unique": 0.36379263396144984
+    }
+  },
+  "unconstrained_best_offline_val": "hybrid_rerank"
+}

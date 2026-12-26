@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6948.61it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 7153.56it/s]
+exact_lexical  miss 0.000 p99 6ms ndcg_aware 0.4395 ndcg_completed 0.4395
+dense_fast     miss 0.141 p99 107ms ndcg_aware 0.4231 ndcg_completed 0.4894
+hybrid_light   miss 0.153 p99 104ms ndcg_aware 0.4224 ndcg_completed 0.4879
+hybrid_full    miss 0.263 p99 106ms ndcg_aware 0.3577 ndcg_completed 0.4762
+hybrid_rerank  miss 0.260 p99 106ms ndcg_aware 0.3633 ndcg_completed 0.4775
+{
+  "reference": "exact_lexical",
+  "why": "highest validation NDCG among plans with miss rate <= 0.01",
+  "feasible": [
+    "exact_lexical"
+  ],
+  "max_miss": 0.01,
+  "best_deadline_aware_fixed_on_val": "exact_lexical",
+  "unconstrained_best_offline_val": "hybrid_rerank"
+}
