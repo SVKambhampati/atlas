@@ -22,7 +22,7 @@ std::map<std::string, std::string> parse(int argc, char** argv) {
   std::map<std::string, std::string> a = {
       {"n", "1000"},      {"dim", "128"},  {"nq", "200"},       {"data", "clustered"}, {"M", "16"},
       {"efc", "200"},     {"ef", "16,32,64,128,256"}, {"k", "10"}, {"seed", "42"},     {"threads", "1"},
-      {"simd", "on"},     {"reuse", "on"}, {"snapshot", ""},     {"out", ""},          {"base", ""},
+      {"simd", "on"},     {"reuse", "on"}, {"batched", "on"}, {"snapshot", ""},     {"out", ""},          {"base", ""},
       {"queries", ""}};
   for (int i = 1; i + 1 < argc; i += 2) {
     std::string k = argv[i];
@@ -70,6 +70,7 @@ int main(int argc, char** argv) try {
   const uint64_t seed = std::stoull(a["seed"]);
   set_simd_enabled(a["simd"] == "on");
   set_scratch_reuse(a["reuse"] == "on");
+  set_batched_expansion(a["batched"] == "on");
 
   std::vector<float> base, queries;
   if (!a["base"].empty()) {
@@ -110,7 +111,7 @@ int main(int argc, char** argv) try {
   double build_s = secs(t0);
 
   std::ostringstream o;
-  o << "{\"engine\":\"atlas\",\"simd\":\"" << simd_backend() << "\",\"scratch_reuse\":" << scratch_reuse()
+  o << "{\"engine\":\"atlas\",\"simd\":\"" << simd_backend() << "\",\"scratch_reuse\":" << scratch_reuse() << ",\"batched\":" << batched_expansion()
     << ",\"n\":" << n << ",\"dim\":" << dim << ",\"nq\":" << nq << ",\"k\":" << k << ",\"data\":\""
     << (a["base"].empty() ? a["data"] : a["base"]) << "\",\"seed\":" << seed << ",\"M\":" << hp.M
     << ",\"ef_construction\":" << hp.ef_construction << ",\"flat_build_s\":" << flat_build

@@ -20,6 +20,7 @@ using detail::Scratch;
 
 namespace {
 std::atomic<bool> g_reuse{true};
+std::atomic<bool> g_batched{true};
 std::atomic<uint64_t> g_queries{0};
 
 // Heap comparators. std heaps put the "largest" element on top.
@@ -31,6 +32,8 @@ constexpr int kMaxLevel = 30;
 }  // namespace
 
 void set_scratch_reuse(bool on) { g_reuse.store(on); }
+void set_batched_expansion(bool on) { g_batched.store(on); }
+bool batched_expansion() { return g_batched.load(); }
 bool scratch_reuse() { return g_reuse.load(); }
 uint64_t native_query_count() { return g_queries.load(); }
 
@@ -80,6 +83,11 @@ struct Lease {
 
 inline float dist(const Index::Impl& g, const float* q, uint32_t i) { return -dot(q, g.vec(i), g.dim); }
 
+inline void prefetch_vec(const Index::Impl& g, uint32_t i) {
+  const char* p = reinterpret_cast<const char*>(g.vec(i));
+  for (size_t off = 0; off < g.dim * sizeof(float); off += 64) __builtin_prefetch(p + off);
+}
+
 // Greedy descent: on each layer in (to, from], move to any closer neighbor until none is closer.
 uint32_t greedy(const Index::Impl& g, const float* q, uint32_t ep, int from, int to, SearchStats& st) {
   Cand cur{dist(g, q, ep), ep};
@@ -109,6 +117,7 @@ uint32_t greedy(const Index::Impl& g, const float* q, uint32_t ep, int from, int
 // Result is left in s.retained (heap order).
 void search_layer(const Index::Impl& g, const float* q, const uint32_t* eps, size_t neps, size_t ef,
                   int layer, Scratch& s, SearchStats& st) {
+  const bool batched = g_batched.load(std::memory_order_relaxed);
   s.visited.next();
   s.frontier.clear();
   s.retained.clear();
@@ -136,12 +145,7 @@ void search_layer(const Index::Impl& g, const float* q, const uint32_t* eps, siz
     ++st.nodes_visited;
     const uint32_t* L = g.links(c.id, layer);
     const uint32_t cnt = L[0];
-    for (uint32_t j = 1; j <= cnt; ++j) {
-      const uint32_t nb = L[j];
-      if (j + 1 <= cnt) __builtin_prefetch(g.vec(L[j + 1]));
-      if (s.visited.visit(nb)) continue;
-      Cand d{dist(g, q, nb), nb};
-      ++st.distance_evals;
+    auto consider = [&](Cand d) {
       if (s.retained.size() < ef || closer(d, s.retained.front())) {
         s.frontier.push_back(d);
         std::push_heap(s.frontier.begin(), s.frontier.end(), frontier_cmp);
@@ -154,6 +158,36 @@ void search_layer(const Index::Impl& g, const float* q, const uint32_t* eps, siz
           ++st.heap_ops;
         }
       }
+    };
+    if (batched) {
+      // Gather unvisited neighbors first (same order, same visited marking), prefetch whole
+      // vectors a batch ahead, then score four at a time. Identical results to the simple loop.
+      s.nbuf.clear();
+      for (uint32_t j = 1; j <= cnt; ++j)
+        if (!s.visited.visit(L[j])) s.nbuf.push_back(L[j]);
+      const size_t m = s.nbuf.size();
+      for (size_t t = 0; t < std::min<size_t>(m, 4); ++t) prefetch_vec(g, s.nbuf[t]);
+      size_t i = 0;
+      float dd[4];
+      for (; i + 4 <= m; i += 4) {
+        for (size_t t = i + 4; t < std::min(m, i + 8); ++t) prefetch_vec(g, s.nbuf[t]);
+        const float* v[4] = {g.vec(s.nbuf[i]), g.vec(s.nbuf[i + 1]), g.vec(s.nbuf[i + 2]), g.vec(s.nbuf[i + 3])};
+        dot4(q, v, g.dim, dd);
+        st.distance_evals += 4;
+        for (int t = 0; t < 4; ++t) consider({-dd[t], s.nbuf[i + t]});
+      }
+      for (; i < m; ++i) {
+        ++st.distance_evals;
+        consider({dist(g, q, s.nbuf[i]), s.nbuf[i]});
+      }
+      continue;
+    }
+    for (uint32_t j = 1; j <= cnt; ++j) {
+      const uint32_t nb = L[j];
+      if (j + 1 <= cnt) __builtin_prefetch(g.vec(L[j + 1]));
+      if (s.visited.visit(nb)) continue;
+      ++st.distance_evals;
+      consider({dist(g, q, nb), nb});
     }
   }
 }

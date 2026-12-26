@@ -1,0 +1,29 @@
+# Named execution plans. Tuned on train/val only. cost_rank breaks predicted-quality ties.
+[plans.exact_lexical]
+lexical_k = 20
+cost_rank = 0
+[plans.dense_fast]
+dense_k = 20
+ef_search = 32
+cost_rank = 1
+[plans.hybrid_light]
+lexical_k = 30
+dense_k = 30
+ef_search = 48
+cost_rank = 2
+[plans.hybrid_full]
+lexical_k = 100
+dense_k = 100
+ef_search = 128
+cost_rank = 3
+[plans.hybrid_rerank]
+lexical_k = 100
+dense_k = 100
+ef_search = 128
+rerank_n = 20
+cost_rank = 4
+
+[fusion]
+rrf_k = 60          # RRF constant; ranks are 1-based
+lexical_weight = 1.0
+dense_weight = 1.0

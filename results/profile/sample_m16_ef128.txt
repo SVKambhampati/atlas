@@ -1,0 +1,325 @@
+Analysis of sampling atlas_bench (pid 62610) every 1 millisecond
+Process:         atlas_bench [62610]
+Path:            /Users/USER/Library/Application Support/Claude/*/atlas_bench
+Load Address:    0x1002c0000
+Identifier:      atlas_bench
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-12-25 16:29:36.693 -0400
+Launch Time:     2026-12-25 16:28:46.530 -0400
+OS Version:      macOS 27.2 (26B5086k)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         472.2M
+Physical footprint (peak):  472.2M
+Idle exit:                  untracked
+----
+
+Call graph:
+    6001 Thread_2910794   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 6001 start  (in dyld) + 6688  [0x191463ef0]
+    +   2224 main  (in atlas_bench) + 7808  [0x1002c2d70]
+    +   ! 2224 atlas::Index::search_batch(float const*, unsigned long, unsigned long, atlas::SearchParams const&, unsigned long) const  (in atlas_bench) + 424  [0x1002cd8a8]
+    +   !   2224 atlas::detail::WorkerPool::parallel_for(unsigned long, unsigned long, std::function<void (unsigned long)> const&)  (in atlas_bench) + 400  [0x1002c920c]
+    +   !     2224 std::__function::__func<atlas::Index::search_batch(float const*, unsigned long, unsigned long, atlas::SearchParams const&, unsigned long) const::$_0, void (unsigned long)>::operator()(unsigned long&&)  (in atlas_bench) + 64  [0x1002d16b0]
+    +   !       2131 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 672  [0x1002cbfa0]
+    +   !       : 1444 atlas::(anonymous namespace)::search_layer(atlas::Index::Impl const&, float const*, unsigned int const*, unsigned long, unsigned long, int, atlas::detail::Scratch&, atlas::SearchStats&)  (in atlas_bench) + 1860  [0x1002cd190]
+    +   !       : | 1444 atlas::dot(float const*, float const*, unsigned long)  (in atlas_bench) + 124,120,...  [0x1002c8788,0x1002c8784,...]
+    +   !       : 686 atlas::(anonymous namespace)::search_layer(atlas::Index::Impl const&, float const*, unsigned int const*, unsigned long, unsigned long, int, atlas::detail::Scratch&, atlas::SearchStats&)  (in atlas_bench) + 1772,1920,...  [0x1002cd138,0x1002cd1cc,...]
+    +   !       : 1 atlas::(anonymous namespace)::search_layer(atlas::Index::Impl const&, float const*, unsigned int const*, unsigned long, unsigned long, int, atlas::detail::Scratch&, atlas::SearchStats&)  (in atlas_bench) + 248  [0x1002ccb44]
+    +   !       :   1 atlas::dot(float const*, float const*, unsigned long)  (in atlas_bench) + 120  [0x1002c8784]
+    +   !       69 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 620  [0x1002cbf6c]
+    +   !       : 63 atlas::(anonymous namespace)::greedy(atlas::Index::Impl const&, float const*, unsigned int, int, int, atlas::SearchStats&)  (in atlas_bench) + 256  [0x1002cc96c]
+    +   !       : | 63 atlas::dot(float const*, float const*, unsigned long)  (in atlas_bench) + 124,120,...  [0x1002c8788,0x1002c8784,...]
+    +   !       : 4 atlas::(anonymous namespace)::greedy(atlas::Index::Impl const&, float const*, unsigned int, int, int, atlas::SearchStats&)  (in atlas_bench) + 204,136,...  [0x1002cc938,0x1002cc8f4,...]
+    +   !       : 2 atlas::(anonymous namespace)::greedy(atlas::Index::Impl const&, float const*, unsigned int, int, int, atlas::SearchStats&)  (in atlas_bench) + 76  [0x1002cc8b8]
+    +   !       :   2 atlas::dot(float const*, float const*, unsigned long)  (in atlas_bench) + 124,148  [0x1002c8788,0x1002c87a0]
+    +   !       20 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 728  [0x1002cbfd8]
+    +   !       : 13 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1408  [0x1002cfb88]
+    +   !       : | 7 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1408  [0x1002cfb88]
+    +   !       : | + 2 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2236  [0x1002cfec4]
+    +   !       : | + ! 2 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 16,24  [0x1002cc844,0x1002cc84c]
+    +   !       : | + 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1248  [0x1002cfae8]
+    +   !       : | + ! 1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 16  [0x1002cc844]
+    +   !       : | + 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1272  [0x1002cfb00]
+    +   !       : | + ! 1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 24  [0x1002cc84c]
+    +   !       : | + 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1408  [0x1002cfb88]
+    +   !       : | + ! 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1256  [0x1002cfaf0]
+    +   !       : | + 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2196  [0x1002cfe9c]
+    +   !       : | + ! 1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 24  [0x1002cc84c]
+    +   !       : | + 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1232  [0x1002cfad8]
+    +   !       : | 2 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1248  [0x1002cfae8]
+    +   !       : | + 2 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 4,24  [0x1002cc838,0x1002cc84c]
+    +   !       : | 2 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2236  [0x1002cfec4]
+    +   !       : | + 2 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 4,24  [0x1002cc838,0x1002cc84c]
+    +   !       : | 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1272  [0x1002cfb00]
+    +   !       : | + 1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 16  [0x1002cc844]
+    +   !       : | 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2160  [0x1002cfe78]
+    +   !       : 3 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1272  [0x1002cfb00]
+    +   !       : | 3 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 24,48  [0x1002cc84c,0x1002cc864]
+    +   !       : 2 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1248  [0x1002cfae8]
+    +   !       : | 2 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 16  [0x1002cc844]
+    +   !       : 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2196  [0x1002cfe9c]
+    +   !       : | 1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 24  [0x1002cc84c]
+    +   !       : 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2236  [0x1002cfec4]
+    +   !       :   1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 16  [0x1002cc844]
+    +   !       3 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 560  [0x1002cbf30]
+    +   !       : 3 atlas::validate_and_normalize(atlas::Metric, float*, unsigned long, unsigned long)  (in atlas_bench) + 704,708,...  [0x1002ca414,0x1002ca418,...]
+    +   !       1 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 540  [0x1002cbf1c]
+    +   !         1 std::vector<float>::__assign_with_size[abi:nqe220106]<std::_ClassicAlgPolicy, float const*, float const*>(float const*, float const*, long)  (in atlas_bench) + 444  [0x1002ce6a8]
+    +   !           1 _platform_memmove  (in libsystem_platform.dylib) + 180  [0x191846e14]
+    +   1890 main  (in atlas_bench) + 6548  [0x1002c2884]
+    +   ! 1807 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 672  [0x1002cbfa0]
+    +   ! : 1231 atlas::(anonymous namespace)::search_layer(atlas::Index::Impl const&, float const*, unsigned int const*, unsigned long, unsigned long, int, atlas::detail::Scratch&, atlas::SearchStats&)  (in atlas_bench) + 1860  [0x1002cd190]
+    +   ! : | 1231 atlas::dot(float const*, float const*, unsigned long)  (in atlas_bench) + 124,120,...  [0x1002c8788,0x1002c8784,...]
+    +   ! : 575 atlas::(anonymous namespace)::search_layer(atlas::Index::Impl const&, float const*, unsigned int const*, unsigned long, unsigned long, int, atlas::detail::Scratch&, atlas::SearchStats&)  (in atlas_bench) + 1772,1920,...  [0x1002cd138,0x1002cd1cc,...]
+    +   ! : 1 atlas::(anonymous namespace)::search_layer(atlas::Index::Impl const&, float const*, unsigned int const*, unsigned long, unsigned long, int, atlas::detail::Scratch&, atlas::SearchStats&)  (in atlas_bench) + 248  [0x1002ccb44]
+    +   ! :   1 atlas::dot(float const*, float const*, unsigned long)  (in atlas_bench) + 124  [0x1002c8788]
+    +   ! 64 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 620  [0x1002cbf6c]
+    +   ! : 59 atlas::(anonymous namespace)::greedy(atlas::Index::Impl const&, float const*, unsigned int, int, int, atlas::SearchStats&)  (in atlas_bench) + 256  [0x1002cc96c]
+    +   ! : | 59 atlas::dot(float const*, float const*, unsigned long)  (in atlas_bench) + 124,120,...  [0x1002c8788,0x1002c8784,...]
+    +   ! : 4 atlas::(anonymous namespace)::greedy(atlas::Index::Impl const&, float const*, unsigned int, int, int, atlas::SearchStats&)  (in atlas_bench) + 204,136,...  [0x1002cc938,0x1002cc8f4,...]
+    +   ! : 1 atlas::(anonymous namespace)::greedy(atlas::Index::Impl const&, float const*, unsigned int, int, int, atlas::SearchStats&)  (in atlas_bench) + 76  [0x1002cc8b8]
+    +   ! :   1 atlas::dot(float const*, float const*, unsigned long)  (in atlas_bench) + 124  [0x1002c8788]
+    +   ! 13 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 728  [0x1002cbfd8]
+    +   ! : 7 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1408  [0x1002cfb88]
+    +   ! : | 4 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1408  [0x1002cfb88]
+    +   ! : | + 2 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2236  [0x1002cfec4]
+    +   ! : | + ! 2 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 24  [0x1002cc84c]
+    +   ! : | + 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1408  [0x1002cfb88]
+    +   ! : | + ! 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2220  [0x1002cfeb4]
+    +   ! : | + 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2236  [0x1002cfec4]
+    +   ! : | 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1248  [0x1002cfae8]
+    +   ! : | + 1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 16  [0x1002cc844]
+    +   ! : | 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1272  [0x1002cfb00]
+    +   ! : | + 1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 16  [0x1002cc844]
+    +   ! : | 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1956  [0x1002cfdac]
+    +   ! : |   1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 24  [0x1002cc84c]
+    +   ! : 3 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1272  [0x1002cfb00]
+    +   ! : | 3 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 24  [0x1002cc84c]
+    +   ! : 2 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1248,1284  [0x1002cfae8,0x1002cfb0c]
+    +   ! : 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1248  [0x1002cfae8]
+    +   ! :   1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 24  [0x1002cc84c]
+    +   ! 3 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 540  [0x1002cbf1c]
+    +   ! : 3 std::vector<float>::__assign_with_size[abi:nqe220106]<std::_ClassicAlgPolicy, float const*, float const*>(float const*, float const*, long)  (in atlas_bench) + 444  [0x1002ce6a8]
+    +   ! :   3 _platform_memmove  (in libsystem_platform.dylib) + 180  [0x191846e14]
+    +   ! 2 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 560  [0x1002cbf30]
+    +   ! : 2 atlas::validate_and_normalize(atlas::Metric, float*, unsigned long, unsigned long)  (in atlas_bench) + 708,740  [0x1002ca418,0x1002ca438]
+    +   ! 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2464  [0x1002cffa8]
+    +   1887 main  (in atlas_bench) + 6424  [0x1002c2808]
+    +     1815 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 672  [0x1002cbfa0]
+    +     : 1287 atlas::(anonymous namespace)::search_layer(atlas::Index::Impl const&, float const*, unsigned int const*, unsigned long, unsigned long, int, atlas::detail::Scratch&, atlas::SearchStats&)  (in atlas_bench) + 1860  [0x1002cd190]
+    +     : | 1287 atlas::dot(float const*, float const*, unsigned long)  (in atlas_bench) + 124,120,...  [0x1002c8788,0x1002c8784,...]
+    +     : 528 atlas::(anonymous namespace)::search_layer(atlas::Index::Impl const&, float const*, unsigned int const*, unsigned long, unsigned long, int, atlas::detail::Scratch&, atlas::SearchStats&)  (in atlas_bench) + 1836,1772,...  [0x1002cd178,0x1002cd138,...]
+    +     60 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 620  [0x1002cbf6c]
+    +     : 56 atlas::(anonymous namespace)::greedy(atlas::Index::Impl const&, float const*, unsigned int, int, int, atlas::SearchStats&)  (in atlas_bench) + 256  [0x1002cc96c]
+    +     : | 56 atlas::dot(float const*, float const*, unsigned long)  (in atlas_bench) + 124,120,...  [0x1002c8788,0x1002c8784,...]
+    +     : 4 atlas::(anonymous namespace)::greedy(atlas::Index::Impl const&, float const*, unsigned int, int, int, atlas::SearchStats&)  (in atlas_bench) + 136,204,...  [0x1002cc8f4,0x1002cc938,...]
+    +     10 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 728  [0x1002cbfd8]
+    +     : 7 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1408  [0x1002cfb88]
+    +     : | 3 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1408  [0x1002cfb88]
+    +     : | + 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1248  [0x1002cfae8]
+    +     : | + ! 1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 24  [0x1002cc84c]
+    +     : | + 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1408  [0x1002cfb88]
+    +     : | + ! 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2196  [0x1002cfe9c]
+    +     : | + 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1232  [0x1002cfad8]
+    +     : | 2 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1272  [0x1002cfb00]
+    +     : | + 2 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 4,24  [0x1002cc838,0x1002cc84c]
+    +     : | 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1112  [0x1002cfa60]
+    +     : | + 1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 16  [0x1002cc844]
+    +     : | 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1248  [0x1002cfae8]
+    +     : |   1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 24  [0x1002cc84c]
+    +     : 2 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1248  [0x1002cfae8]
+    +     : | 2 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 16,24  [0x1002cc844,0x1002cc84c]
+    +     : 1 std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2236  [0x1002cfec4]
+    +     :   1 atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 24  [0x1002cc84c]
+    +     1 atlas::Index::search(float const*, unsigned long, atlas::SearchParams const&) const  (in atlas_bench) + 560  [0x1002cbf30]
+    +     : 1 atlas::validate_and_normalize(atlas::Metric, float*, unsigned long, unsigned long)  (in atlas_bench) + 724  [0x1002ca428]
+    +     1 std::vector<float>::__assign_with_size[abi:nqe220106]<std::_ClassicAlgPolicy, float const*, float const*>(float const*, float const*, long)  (in atlas_bench) + 464  [0x1002ce6bc]
+    6001 Thread_2910800
+    + 6001 thread_start  (in libsystem_pthread.dylib) + 8  [0x191837cec]
+    +   6001 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19183cd00]
+    +     6001 std::__thread_proxy[abi:nqe220106]<std::tuple<std::unique_ptr<std::__thread_struct>, atlas::detail::WorkerPool::WorkerPool(unsigned long)::$_0>>(void*)  (in atlas_bench) + 52  [0x1002c967c]
+    +       6001 atlas::detail::WorkerPool::loop()  (in atlas_bench) + 148  [0x1002c8e80]
+    +         6001 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x19174d7bc]
+    +           6001 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x19183d1d0]
+    +             6001 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1917fb50c]
+    6001 Thread_2910801
+    + 6001 thread_start  (in libsystem_pthread.dylib) + 8  [0x191837cec]
+    +   6001 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19183cd00]
+    +     6001 std::__thread_proxy[abi:nqe220106]<std::tuple<std::unique_ptr<std::__thread_struct>, atlas::detail::WorkerPool::WorkerPool(unsigned long)::$_0>>(void*)  (in atlas_bench) + 52  [0x1002c967c]
+    +       6001 atlas::detail::WorkerPool::loop()  (in atlas_bench) + 148  [0x1002c8e80]
+    +         6001 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x19174d7bc]
+    +           6001 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x19183d1d0]
+    +             6001 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1917fb50c]
+    6001 Thread_2910802
+    + 6001 thread_start  (in libsystem_pthread.dylib) + 8  [0x191837cec]
+    +   6001 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19183cd00]
+    +     6001 std::__thread_proxy[abi:nqe220106]<std::tuple<std::unique_ptr<std::__thread_struct>, atlas::detail::WorkerPool::WorkerPool(unsigned long)::$_0>>(void*)  (in atlas_bench) + 52  [0x1002c967c]
+    +       6001 atlas::detail::WorkerPool::loop()  (in atlas_bench) + 148  [0x1002c8e80]
+    +         6001 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x19174d7bc]
+    +           6001 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x19183d1d0]
+    +             6001 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1917fb50c]
+    6001 Thread_2910803
+    + 6001 thread_start  (in libsystem_pthread.dylib) + 8  [0x191837cec]
+    +   6001 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19183cd00]
+    +     6001 std::__thread_proxy[abi:nqe220106]<std::tuple<std::unique_ptr<std::__thread_struct>, atlas::detail::WorkerPool::WorkerPool(unsigned long)::$_0>>(void*)  (in atlas_bench) + 52  [0x1002c967c]
+    +       6001 atlas::detail::WorkerPool::loop()  (in atlas_bench) + 148  [0x1002c8e80]
+    +         6001 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x19174d7bc]
+    +           6001 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x19183d1d0]
+    +             6001 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1917fb50c]
+    6001 Thread_2910804
+    + 6001 thread_start  (in libsystem_pthread.dylib) + 8  [0x191837cec]
+    +   6001 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19183cd00]
+    +     6001 std::__thread_proxy[abi:nqe220106]<std::tuple<std::unique_ptr<std::__thread_struct>, atlas::detail::WorkerPool::WorkerPool(unsigned long)::$_0>>(void*)  (in atlas_bench) + 52  [0x1002c967c]
+    +       6001 atlas::detail::WorkerPool::loop()  (in atlas_bench) + 148  [0x1002c8e80]
+    +         6001 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x19174d7bc]
+    +           6001 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x19183d1d0]
+    +             6001 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1917fb50c]
+    6001 Thread_2910805
+    + 6001 thread_start  (in libsystem_pthread.dylib) + 8  [0x191837cec]
+    +   6001 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19183cd00]
+    +     6001 std::__thread_proxy[abi:nqe220106]<std::tuple<std::unique_ptr<std::__thread_struct>, atlas::detail::WorkerPool::WorkerPool(unsigned long)::$_0>>(void*)  (in atlas_bench) + 52  [0x1002c967c]
+    +       6001 atlas::detail::WorkerPool::loop()  (in atlas_bench) + 148  [0x1002c8e80]
+    +         6001 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x19174d7bc]
+    +           6001 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x19183d1d0]
+    +             6001 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1917fb50c]
+    6001 Thread_2910806
+    + 6001 thread_start  (in libsystem_pthread.dylib) + 8  [0x191837cec]
+    +   6001 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19183cd00]
+    +     6001 std::__thread_proxy[abi:nqe220106]<std::tuple<std::unique_ptr<std::__thread_struct>, atlas::detail::WorkerPool::WorkerPool(unsigned long)::$_0>>(void*)  (in atlas_bench) + 52  [0x1002c967c]
+    +       6001 atlas::detail::WorkerPool::loop()  (in atlas_bench) + 148  [0x1002c8e80]
+    +         6001 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x19174d7bc]
+    +           6001 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x19183d1d0]
+    +             6001 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1917fb50c]
+    6001 Thread_2910807
+    + 6001 thread_start  (in libsystem_pthread.dylib) + 8  [0x191837cec]
+    +   6001 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19183cd00]
+    +     6001 std::__thread_proxy[abi:nqe220106]<std::tuple<std::unique_ptr<std::__thread_struct>, atlas::detail::WorkerPool::WorkerPool(unsigned long)::$_0>>(void*)  (in atlas_bench) + 52  [0x1002c967c]
+    +       6001 atlas::detail::WorkerPool::loop()  (in atlas_bench) + 148  [0x1002c8e80]
+    +         6001 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x19174d7bc]
+    +           6001 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x19183d1d0]
+    +             6001 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1917fb50c]
+    6001 Thread_2910808
+      6001 thread_start  (in libsystem_pthread.dylib) + 8  [0x191837cec]
+        6001 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19183cd00]
+          6001 std::__thread_proxy[abi:nqe220106]<std::tuple<std::unique_ptr<std::__thread_struct>, atlas::detail::WorkerPool::WorkerPool(unsigned long)::$_0>>(void*)  (in atlas_bench) + 52  [0x1002c967c]
+            6001 atlas::detail::WorkerPool::loop()  (in atlas_bench) + 148  [0x1002c8e80]
+              6001 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x19174d7bc]
+                6001 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x19183d1d0]
+                  6001 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1917fb50c]
+
+Total number in stack (recursive counted multiple, when >=5):
+        23       atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench) + 0  [0x1002cc834]
+        10       atlas::dot(float const*, float const*, unsigned long)  (in atlas_bench) + 0  [0x1002c870c]
+        9       __psynch_cvwait  (in libsystem_kernel.dylib) + 0  [0x1917fb504]
+        9       _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x19183d1d0]
+        9       _pthread_start  (in libsystem_pthread.dylib) + 136  [0x19183cd00]
+        9       atlas::detail::WorkerPool::loop()  (in atlas_bench) + 148  [0x1002c8e80]
+        9       std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 0  [0x1002cf608]
+        9       std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1408  [0x1002cfb88]
+        9       std::__thread_proxy[abi:nqe220106]<std::tuple<std::unique_ptr<std::__thread_struct>, atlas::detail::WorkerPool::WorkerPool(unsigned long)::$_0>>(void*)  (in atlas_bench) + 52  [0x1002c967c]
+        9       std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x19174d7bc]
+        9       thread_start  (in libsystem_pthread.dylib) + 8  [0x191837cec]
+        8       std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1248  [0x1002cfae8]
+        6       std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 1272  [0x1002cfb00]
+        5       std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench) + 2236  [0x1002cfec4]
+
+Sort by top of stack, same collapsed (when >= 5):
+        __psynch_cvwait  (in libsystem_kernel.dylib)        54009
+        atlas::dot(float const*, float const*, unsigned long)  (in atlas_bench)        4145
+        atlas::(anonymous namespace)::search_layer(atlas::Index::Impl const&, float const*, unsigned int const*, unsigned long, unsigned long, int, atlas::detail::Scratch&, atlas::SearchStats&)  (in atlas_bench)        1789
+        atlas::detail::closer(atlas::detail::Cand const&, atlas::detail::Cand const&)  (in atlas_bench)        34
+        atlas::(anonymous namespace)::greedy(atlas::Index::Impl const&, float const*, unsigned int, int, int, atlas::SearchStats&)  (in atlas_bench)        12
+        std::__introsort<std::_ClassicAlgPolicy, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), atlas::detail::Cand*, false>(atlas::detail::Cand*, atlas::detail::Cand*, bool (*&)(atlas::detail::Cand const&, atlas::detail::Cand const&), std::iterator_traits<atlas::detail::Cand*>::difference_type, bool)  (in atlas_bench)        10
+        atlas::validate_and_normalize(atlas::Metric, float*, unsigned long, unsigned long)  (in atlas_bench)        6
+
+Binary Images:
+       0x1002c0000 -        0x1002d5ff3 +atlas_bench (0) <AC915E2D-D01E-3CF8-BE7F-294D80FE18C3> /Users/*/Library/Application Support/Claude/*/atlas_bench
+       0x1913b0000 -        0x1913ff5f7  libobjc.A.dylib (973.1) <EEE430DF-FFB9-374D-BBE5-ED51CD0437B9> /usr/lib/libobjc.A.dylib
+       0x191400000 -        0x19140a23f  libsharedcache.dylib (0) <D957C98A-41D2-3218-BAD7-BF00A7E6BBD2> /usr/lib/libsharedcache.dylib
+       0x19140b000 -        0x191431e4b  libdyld.dylib (27102) <87F56248-B6DD-3F09-8C5C-9E890AA91F3F> /usr/lib/system/libdyld.dylib
+       0x191432000 -        0x1914f199f  dyld (1.0.0 - 27102) <93AA5F3B-B81F-3596-9C18-B1652592D239> /usr/lib/dyld
+       0x1914f2000 -        0x1914f501f  libsystem_blocks.dylib (98.1) <88F49D32-213E-3F6A-9E84-2AAC9C867DD1> /usr/lib/system/libsystem_blocks.dylib
+       0x1914f6000 -        0x19154b127  libxpc.dylib (3298.40.20) <322DE992-D1C8-3F90-898F-A5A76C9754A6> /usr/lib/system/libxpc.dylib
+       0x19154c000 -        0x19156c05b  libsystem_trace.dylib (1966.40.15) <E30E62D7-CCBB-3348-B126-B6EB16E78FFF> /usr/lib/system/libsystem_trace.dylib
+       0x19156d000 -        0x1916225df  libcorecrypto.dylib (2109.40.15) <1D4F7B5A-7738-3CBA-B297-E5468D4E32BD> /usr/lib/system/libcorecrypto.dylib
+       0x191623000 -        0x1916790d7  libsystem_malloc.dylib (886.40.15) <3B469040-D8B6-3A31-B624-8AEC27331D79> /usr/lib/system/libsystem_malloc.dylib
+       0x19167a000 -        0x1916c01df  libdispatch.dylib (1605.40.4) <17137F9A-DDBB-3797-A71A-A5668FF4B7D3> /usr/lib/system/libdispatch.dylib
+       0x1916c1000 -        0x1916c3d2b  libsystem_featureflags.dylib (111) <A2E81F70-E715-3BD4-AE2C-88B6775AA3C1> /usr/lib/system/libsystem_featureflags.dylib
+       0x1916c4000 -        0x191746cd3  libsystem_c.dylib (1786.40.6) <20C4C15A-59F7-39D5-B1EC-C2CEDEBEBBC5> /usr/lib/system/libsystem_c.dylib
+       0x191747000 -        0x1917dc033  libc++.1.dylib (2200.32) <D58D7794-452C-387F-AA7B-1279ABCCDE1F> /usr/lib/libc++.1.dylib
+       0x1917dd000 -        0x1917f6eff  libc++abi.dylib (2200.32) <FFD6E416-A3BA-356B-9D99-0B1E4876E86B> /usr/lib/libc++abi.dylib
+       0x1917f7000 -        0x191835a6b  libsystem_kernel.dylib (13432.40.144.0.1) <856A82F2-A17D-34A7-A639-8AF3C4BC0BEB> /usr/lib/system/libsystem_kernel.dylib
+       0x191836000 -        0x19184292b  libsystem_pthread.dylib (553.40.2) <BA5937CB-2B50-38DB-9C70-DF124EA1E6C6> /usr/lib/system/libsystem_pthread.dylib
+       0x191843000 -        0x19184c4f3  libsystem_platform.dylib (402.40.3) <627A1841-6911-3936-A05A-D8A014FF4D29> /usr/lib/system/libsystem_platform.dylib
+       0x19184d000 -        0x19187b903  libsystem_info.dylib (603) <93EE5DAC-F769-3480-AC28-19E0CBD3D95C> /usr/lib/system/libsystem_info.dylib
+       0x1959af000 -        0x1959b8b13  libsystem_darwin.dylib (1786.40.6) <EB9554F3-1C51-3488-AC65-80466D0541BC> /usr/lib/system/libsystem_darwin.dylib
+       0x195e0a000 -        0x195e1bb8b  libsystem_notify.dylib (368) <6B278BFE-A3CF-39EC-96E2-42D35E958273> /usr/lib/system/libsystem_notify.dylib
+       0x197fb4000 -        0x197fcee13  libsystem_networkextension.dylib (2365.40.1) <D8F7CE37-6DAD-3DDC-B6AD-8CDC938C7310> /usr/lib/system/libsystem_networkextension.dylib
+       0x19805c000 -        0x198073277  libsystem_asl.dylib (409.40.3) <9BCD0B76-CCF0-3A3B-9373-C9C9FAC5DF94> /usr/lib/system/libsystem_asl.dylib
+       0x198fac000 -        0x198facf2f  libobjcMsgSend.dylib (973.1) <8949D017-E290-3F7F-926A-A8D904D9A89C> /usr/lib/objc/libobjcMsgSend.dylib
+       0x19a16d000 -        0x19a174edf  libsystem_symptoms.dylib (2394.40.15) <B84C1D38-05A4-3C42-95A2-EA5240B161B0> /usr/lib/system/libsystem_symptoms.dylib
+       0x19e40c000 -        0x19e447bd7  libsystem_containermanager.dylib (833.40.14) <D2F270DA-4DC6-3E1E-A10C-9243D100EE19> /usr/lib/system/libsystem_containermanager.dylib
+       0x19fb85000 -        0x19fb8927f  libsystem_configuration.dylib (1452) <1F9EFB9D-F3D3-3601-BF7B-8829E97DB652> /usr/lib/system/libsystem_configuration.dylib
+       0x19fb8a000 -        0x19fb90e03  libsystem_sandbox.dylib (3051.40.70) <70BB3F15-BFB0-3CD2-83AC-AFC74D65CDBF> /usr/lib/system/libsystem_sandbox.dylib
+       0x1a0fac000 -        0x1a0facf2f  libobjcMsgSend1.dylib (973.1) <4807242A-F48E-300E-A042-DDA9AA8AAB43> /usr/lib/objc/libobjcMsgSend1.dylib
+       0x1a176c000 -        0x1a176ef73  libquarantine.dylib (217.40.3) <B0428D79-32B7-30F5-984B-9F1ECA33D49E> /usr/lib/system/libquarantine.dylib
+       0x1a1e7e000 -        0x1a1e841e7  libsystem_coreservices.dylib (203) <D6199F02-F4E8-3F89-8E06-F451C14CFF5C> /usr/lib/system/libsystem_coreservices.dylib
+       0x1a244e000 -        0x1a248bb67  libsystem_m.dylib (3326.40.2) <6907B942-0566-3083-8E80-BD89EDD3681D> /usr/lib/system/libsystem_m.dylib
+       0x1a248d000 -        0x1a24904f7  libmacho.dylib (27102) <61E4A167-56EB-3C19-B861-70DC3263BC89> /usr/lib/system/libmacho.dylib
+       0x1a24aa000 -        0x1a24b6707  libcommonCrypto.dylib (600041.40.2) <46FC0832-D242-34FE-A95B-F48284B91063> /usr/lib/system/libcommonCrypto.dylib
+       0x1a24b7000 -        0x1a24c0c87  libunwind.dylib (2200.5) <0C7E02BA-D332-36C8-A531-DD450D410578> /usr/lib/system/libunwind.dylib
+       0x1a24c8000 -        0x1a24d27ab  libcopyfile.dylib (260.40.3) <96DDFE66-08D1-3235-8D0B-8A8CD32451B7> /usr/lib/system/libcopyfile.dylib
+       0x1a24d3000 -        0x1a24d68bf  libcompiler_rt.dylib (103.4) <AF72D893-C2E7-3C6A-86A0-0E813709D724> /usr/lib/system/libcompiler_rt.dylib
+       0x1a24d7000 -        0x1a24dc07f  libsystem_collections.dylib (1786.40.6) <5B9756CB-7BBF-3B63-BFFB-CE2C8389CE57> /usr/lib/system/libsystem_collections.dylib
+       0x1a24dd000 -        0x1a24dff1f  libsystem_secinit.dylib (182) <E4332B63-6146-3A2B-9595-D04BCD353EE5> /usr/lib/system/libsystem_secinit.dylib
+       0x1a24e0000 -        0x1a24e2987  libremovefile.dylib (96.40.2) <04D9B42E-3A44-3640-B04A-02C2305D39F7> /usr/lib/system/libremovefile.dylib
+       0x1a24e3000 -        0x1a24e3e27  libkeymgr.dylib (31) <5635024C-8AC4-3FFA-9352-93E2C6F16FA3> /usr/lib/system/libkeymgr.dylib
+       0x1a24e4000 -        0x1a24ecaf7  libsystem_dnssd.dylib (3111.40.40) <C425313B-373E-37CE-BBA4-5387E72E25E8> /usr/lib/system/libsystem_dnssd.dylib
+       0x1a24ed000 -        0x1a24f1f1b  libcache.dylib (95) <E0658B01-A7B7-3A74-80A0-5F987573BE59> /usr/lib/system/libcache.dylib
+       0x1a24f2000 -        0x1a24f38f3  libSystem.B.dylib (1359.40.3) <515E755D-71CD-34B1-B944-C5AB816A45E0> /usr/lib/libSystem.B.dylib
+       0x1a8fac000 -        0x1a8facf2f  libobjcMsgSend2.dylib (973.1) <CFD8218C-D12A-3EA5-A75C-A6315D45E654> /usr/lib/objc/libobjcMsgSend2.dylib
+       0x1b0fac000 -        0x1b0facf2f  libobjcMsgSend3.dylib (973.1) <34A74D54-DF28-3864-995B-06D1BBDFCE32> /usr/lib/objc/libobjcMsgSend3.dylib
+       0x1b8fac000 -        0x1b8facf2f  libobjcMsgSend4.dylib (973.1) <FBFD0AC0-0A4A-3024-9129-9FD614CA6710> /usr/lib/objc/libobjcMsgSend4.dylib
+       0x1c0fac000 -        0x1c0facf2f  libobjcMsgSend5.dylib (973.1) <55D83FD3-87EF-3031-9E36-9EFC403A722D> /usr/lib/objc/libobjcMsgSend5.dylib
+       0x1c8fac000 -        0x1c8facf2f  libobjcMsgSend6.dylib (973.1) <146D2FAE-A125-32B7-84BF-4A547ABC6806> /usr/lib/objc/libobjcMsgSend6.dylib
+       0x1d0fac000 -        0x1d0facf2f  libobjcMsgSend7.dylib (973.1) <0A6E9A95-9E27-3FC0-98F4-C2CD388BFD78> /usr/lib/objc/libobjcMsgSend7.dylib
+       0x1d8fac000 -        0x1d8facf2f  libobjcMsgSend8.dylib (973.1) <A64095BC-6FA7-3FA3-8367-91C282B907B2> /usr/lib/objc/libobjcMsgSend8.dylib
+       0x1e0fac000 -        0x1e0facf2f  libobjcMsgSend9.dylib (973.1) <B79A1FCA-4DC2-32D9-AD93-8DCF7D529AC2> /usr/lib/objc/libobjcMsgSend9.dylib
+       0x1e8fac000 -        0x1e8facf2f  libobjcMsgSend10.dylib (973.1) <1F2A814C-16E2-3AA6-90D2-81A5DF193402> /usr/lib/objc/libobjcMsgSend10.dylib
+       0x1f0fac000 -        0x1f0facf2f  libobjcMsgSend11.dylib (973.1) <5D3A8E17-5B42-37E0-A77A-491156D417E0> /usr/lib/objc/libobjcMsgSend11.dylib
+       0x218fac000 -        0x218facf2f  libobjcMsgSend12.dylib (973.1) <927B3C03-AFB4-34DD-B9AB-62BC24113DBA> /usr/lib/objc/libobjcMsgSend12.dylib
+       0x220fac000 -        0x220facf2f  libobjcMsgSend13.dylib (973.1) <7EE5174C-043C-3C39-A6CC-82AD8057F9DF> /usr/lib/objc/libobjcMsgSend13.dylib
+       0x228fac000 -        0x228facf2f  libobjcMsgSend14.dylib (973.1) <7A829591-8804-3081-924E-AF9E9ED264D8> /usr/lib/objc/libobjcMsgSend14.dylib
+       0x230fac000 -        0x230facf2f  libobjcMsgSend15.dylib (973.1) <8B4CE077-0524-3BC3-BB93-5DF636A30F11> /usr/lib/objc/libobjcMsgSend15.dylib
+       0x238fac000 -        0x238facf2f  libobjcMsgSend16.dylib (973.1) <BFEC82F0-FBB1-3251-B677-1C8100E0E745> /usr/lib/objc/libobjcMsgSend16.dylib
+       0x240fac000 -        0x240facf2f  libobjcMsgSend17.dylib (973.1) <33BA8024-06A2-3E70-91D0-C5B452C2F32C> /usr/lib/objc/libobjcMsgSend17.dylib
+       0x248fac000 -        0x248facf2f  libobjcMsgSend18.dylib (973.1) <7813827B-986A-3B81-A169-1CA5F4C1E1B2> /usr/lib/objc/libobjcMsgSend18.dylib
+       0x250fac000 -        0x250facf2f  libobjcMsgSend19.dylib (973.1) <C038D350-4D38-3CB1-A3D0-760342CDFC32> /usr/lib/objc/libobjcMsgSend19.dylib
+       0x258fac000 -        0x258facf2f  libobjcMsgSend20.dylib (973.1) <3C046988-07DD-3686-937C-0C5718A28696> /usr/lib/objc/libobjcMsgSend20.dylib
+       0x260fac000 -        0x260facf2f  libobjcMsgSend21.dylib (973.1) <E76890F5-B25A-3D21-9915-C78B36681E48> /usr/lib/objc/libobjcMsgSend21.dylib
+       0x268fac000 -        0x268facf2f  libobjcMsgSend22.dylib (973.1) <B53BAAF7-3559-3336-8BBF-A4113EA6A526> /usr/lib/objc/libobjcMsgSend22.dylib
+       0x270fac000 -        0x270facf2f  libobjcMsgSend23.dylib (973.1) <95D32998-8790-3B4A-B2A5-674BA7EB301C> /usr/lib/objc/libobjcMsgSend23.dylib
+       0x278fac000 -        0x278facf2f  libobjcMsgSend24.dylib (973.1) <74FEE64F-5FDA-32A8-8F68-7D02848A0314> /usr/lib/objc/libobjcMsgSend24.dylib
+       0x280fac000 -        0x280facf2f  libobjcMsgSend25.dylib (973.1) <B138D6B0-B600-3353-9340-D8D1831D9B73> /usr/lib/objc/libobjcMsgSend25.dylib
+       0x298fac000 -        0x298facf2f  libobjcMsgSend26.dylib (973.1) <7FBB8A5A-F396-35D0-8669-A83D27FE8DA4> /usr/lib/objc/libobjcMsgSend26.dylib
+       0x2a0fac000 -        0x2a0facf2f  libobjcMsgSend27.dylib (973.1) <86BF6B6D-4D58-3CC2-A62E-A383D0A16300> /usr/lib/objc/libobjcMsgSend27.dylib
+       0x2a8fac000 -        0x2a8facf2f  libobjcMsgSend28.dylib (973.1) <51EB05F9-6569-35F1-BAD4-25BF26271403> /usr/lib/objc/libobjcMsgSend28.dylib
+       0x2b0fac000 -        0x2b0facf2f  libobjcMsgSend29.dylib (973.1) <EA605B4C-BDCC-32B2-A3A4-9CB10DB3C7D0> /usr/lib/objc/libobjcMsgSend29.dylib
+       0x2b8fac000 -        0x2b8facf2f  libobjcMsgSend30.dylib (973.1) <04E81205-1445-3CFF-8749-8657AF1AA81A> /usr/lib/objc/libobjcMsgSend30.dylib
+       0x2c095a000 -        0x2c0960fe5  libRosetta.dylib (385) <5103BF9F-FB6E-3E76-8F7D-8AF8EE30C7D2> /usr/lib/libRosetta.dylib
+       0x2c0fac000 -        0x2c0facf2f  libobjcMsgSend31.dylib (973.1) <C1272557-49AB-3E92-BE44-683E183F56A9> /usr/lib/objc/libobjcMsgSend31.dylib
+       0x2c17b1000 -        0x2c17b475b  libsystem_darwindirectory.dylib (129.0.1) <E4534D55-FA26-35EC-B3C8-650AB80B6250> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x2c17b5000 -        0x2c17bfeaf  libsystem_eligibility.dylib (446.40.34.501.1) <6809A567-CC29-3330-B0C5-FBED3ABA052E> /usr/lib/system/libsystem_eligibility.dylib
+       0x2c17c0000 -        0x2c17c942b  libsystem_sanitizers.dylib (32) <2406158D-EC09-3689-A1C2-AF7BBF4649DC> /usr/lib/system/libsystem_sanitizers.dylib
+       0x2c17ca000 -        0x2c17caa1b  libsystem_trial.dylib (511.1.2) <9C153026-D866-3A6B-86D1-8BA75A2523E7> /usr/lib/system/libsystem_trial.dylib
+       0x2c8fac000 -        0x2c8facf2f  libobjcMsgSend32.dylib (973.1) <BFFD3798-B0F7-3758-B668-53C0C500A985> /usr/lib/objc/libobjcMsgSend32.dylib
+       0x2d0fac000 -        0x2d0facf2f  libobjcMsgSend33.dylib (973.1) <0DBA794E-6D22-3F41-8AB6-9CB020794E83> /usr/lib/objc/libobjcMsgSend33.dylib
+       0x2d8fac000 -        0x2d8facf2f  libobjcMsgSend34.dylib (973.1) <CAA4DBD6-1687-3389-9538-C2B76FDDBC80> /usr/lib/objc/libobjcMsgSend34.dylib
+       0x2e0fac000 -        0x2e0facf2f  libobjcMsgSend35.dylib (973.1) <74469BCD-F55B-3E3B-9087-2919904135CA> /usr/lib/objc/libobjcMsgSend35.dylib

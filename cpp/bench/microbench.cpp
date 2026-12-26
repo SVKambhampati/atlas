@@ -24,11 +24,13 @@ static void BM_HnswSearch(benchmark::State& st) {
   static auto h = Index::build(Kind::Hnsw, Metric::Cosine, v.data(), 20000, 384, synth::ids(20000), {.M = 16, .ef_construction = 100});
   set_simd_enabled(st.range(0));
   set_scratch_reuse(st.range(1));
+  set_batched_expansion(st.range(2));
   size_t i = 0;
   for (auto _ : st) benchmark::DoNotOptimize(h->search(&q[(i++ % 256) * 384], 384, {.k = 10, .ef_search = 64}));
   set_simd_enabled(true);
   set_scratch_reuse(true);
+  set_batched_expansion(true);
 }
-BENCHMARK(BM_HnswSearch)->ArgsProduct({{0, 1}, {0, 1}})->ArgNames({"simd", "reuse"})->Unit(benchmark::kMicrosecond);
+BENCHMARK(BM_HnswSearch)->ArgsProduct({{0, 1}, {0, 1}, {0, 1}})->ArgNames({"simd", "reuse", "batched"})->Unit(benchmark::kMicrosecond);
 
 BENCHMARK_MAIN();

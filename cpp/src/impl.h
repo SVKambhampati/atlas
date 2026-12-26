@@ -52,6 +52,7 @@ struct Scratch {
   std::vector<Cand> retained;  // max-heap (worst on top), at most ef: best found so far
   std::vector<Cand> tmp;
   std::vector<float> query;    // normalized query copy
+  std::vector<uint32_t> nbuf;  // unvisited neighbors of the node being expanded (batched mode)
 };
 
 }  // namespace detail

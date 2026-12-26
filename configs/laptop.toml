@@ -1,0 +1,21 @@
+# 10K real products: quick real-data loop.
+name = "laptop"
+seed = 13
+[data]
+catalog_size = 10000
+n_test_queries = 150
+n_val_queries = 80
+n_train_queries = 120
+val_fraction = 0.15
+[embed]
+model = "BAAI/bge-small-en-v1.5"
+query_instruction = "Represent this sentence for searching relevant passages: "
+max_seq_length = 128
+batch_size = 128
+[hnsw]
+M = 16
+ef_construction = 200
+ef_search = 64
+[rerank]
+model = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+max_length = 128

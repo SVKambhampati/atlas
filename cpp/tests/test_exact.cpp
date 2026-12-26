@@ -107,6 +107,16 @@ TEST(Kernels, SimdMatchesScalarAllTailLengths) {
   }
 }
 
+TEST(Kernels, Dot4IsBitIdenticalToDot) {
+  auto q = synth::random(1, 1100, 5), v = synth::random(4, 1100, 6);
+  for (size_t d : {1, 7, 16, 37, 384, 385, 1025}) {
+    const float* p[4] = {&v[0], &v[1100], &v[2200], &v[3300]};
+    float out[4];
+    dot4(q.data(), p, d, out);
+    for (int t = 0; t < 4; ++t) EXPECT_EQ(out[t], dot(q.data(), p[t], d)) << "d=" << d;
+  }
+}
+
 TEST(Kernels, ScalarSwitchGivesSameRanking) {
   auto v = synth::random(300, 64, 3);
   auto idx = flat(v, 64);

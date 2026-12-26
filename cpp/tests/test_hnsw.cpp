@@ -145,3 +145,21 @@ TEST(Hnsw, ScratchReuseOffGivesIdenticalResults) {
   for (int i = 0; i < 5; ++i) EXPECT_EQ(h->search(&q[i * 20], 20, {.k = 10}).ids, a[i].ids);
   set_scratch_reuse(true);
 }
+
+TEST(Hnsw, BatchedExpansionGivesIdenticalResults) {
+  auto v = synth::random(3000, 37, 81), q = synth::random(50, 37, 82);
+  set_batched_expansion(true);
+  auto a = hnsw(v, 37);
+  set_batched_expansion(false);
+  auto b = hnsw(v, 37);  // build path also identical
+  for (uint32_t i = 0; i < 3000; ++i) ASSERT_EQ(a->neighbors(i, 0), b->neighbors(i, 0));
+  std::vector<SearchResult> off;
+  for (int i = 0; i < 50; ++i) off.push_back(a->search(&q[i * 37], 37, {.k = 10, .ef_search = 64, .collect_stats = true}));
+  set_batched_expansion(true);
+  for (int i = 0; i < 50; ++i) {
+    auto on = a->search(&q[i * 37], 37, {.k = 10, .ef_search = 64, .collect_stats = true});
+    EXPECT_EQ(on.ids, off[i].ids);
+    EXPECT_EQ(on.scores, off[i].scores);
+    EXPECT_EQ(on.stats.distance_evals, off[i].stats.distance_evals);
+  }
+}

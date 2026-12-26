@@ -59,9 +59,13 @@ const char* simd_backend();          // "neon", "avx2" or "scalar"
 void set_scratch_reuse(bool on);     // false: allocate fresh visited set + heaps per query
 bool scratch_reuse();
 uint64_t native_query_count();       // total queries served by any Index in this process
+void set_batched_expansion(bool on); // true: gather unvisited neighbors, prefetch, score 4 at a time
+bool batched_expansion();
 
 float dot(const float* a, const float* b, size_t d);         // dispatching kernel
 float dot_scalar(const float* a, const float* b, size_t d);  // reference kernel
+// out[t] = dot(q, v[t], d) for t < 4, bit-identical to calling dot() four times.
+void dot4(const float* q, const float* const v[4], size_t d, float out[4]);
 
 class Index {
  public:

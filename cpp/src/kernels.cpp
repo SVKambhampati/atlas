@@ -38,6 +38,31 @@ static float dot_simd(const float* a, const float* b, size_t d) {
   for (; i < d; ++i) s += a[i] * b[i];
   return s;
 }
+// Same per-vector accumulation order as dot_simd (so results are bit-identical), but the four
+// vectors' loads are interleaved: four independent miss streams instead of one.
+static void dot4_simd(const float* q, const float* const v[4], size_t d, float out[4]) {
+  float32x4_t s[4][4];
+  for (auto& a : s) a[0] = a[1] = a[2] = a[3] = vdupq_n_f32(0);
+  size_t i = 0;
+  for (; i + 16 <= d; i += 16) {
+    float32x4_t q0 = vld1q_f32(q + i), q1 = vld1q_f32(q + i + 4), q2 = vld1q_f32(q + i + 8), q3 = vld1q_f32(q + i + 12);
+    for (int t = 0; t < 4; ++t) {
+      s[t][0] = vfmaq_f32(s[t][0], q0, vld1q_f32(v[t] + i));
+      s[t][1] = vfmaq_f32(s[t][1], q1, vld1q_f32(v[t] + i + 4));
+      s[t][2] = vfmaq_f32(s[t][2], q2, vld1q_f32(v[t] + i + 8));
+      s[t][3] = vfmaq_f32(s[t][3], q3, vld1q_f32(v[t] + i + 12));
+    }
+  }
+  size_t i4 = i;
+  for (int t = 0; t < 4; ++t) {
+    size_t j = i4;
+    for (; j + 4 <= d; j += 4) s[t][0] = vfmaq_f32(s[t][0], vld1q_f32(v[t] + j), vld1q_f32(q + j));
+    float r = vaddvq_f32(vaddq_f32(vaddq_f32(s[t][0], s[t][1]), vaddq_f32(s[t][2], s[t][3])));
+    for (; j < d; ++j) r += v[t][j] * q[j];
+    out[t] = r;
+  }
+}
+#define ATLAS_HAVE_DOT4 1
 static constexpr const char* kBackend = "neon";
 #elif defined(__AVX2__) && defined(__FMA__)
 static float dot_simd(const float* a, const float* b, size_t d) {
@@ -63,6 +88,13 @@ static constexpr const char* kBackend = "avx2";
 static float dot_simd(const float* a, const float* b, size_t d) { return dot_scalar(a, b, d); }
 static constexpr const char* kBackend = "scalar";
 #endif
+
+void dot4(const float* q, const float* const v[4], size_t d, float out[4]) {
+#ifdef ATLAS_HAVE_DOT4
+  if (g_simd.load(std::memory_order_relaxed)) return dot4_simd(q, v, d, out);
+#endif
+  for (int t = 0; t < 4; ++t) out[t] = dot(v[t], q, d);
+}
 
 float dot(const float* a, const float* b, size_t d) {
   return g_simd.load(std::memory_order_relaxed) ? dot_simd(a, b, d) : dot_scalar(a, b, d);

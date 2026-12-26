@@ -92,6 +92,7 @@ PYBIND11_MODULE(_atlas, m) {
   m.def("set_simd_enabled", &set_simd_enabled);
   m.def("simd_backend", &simd_backend);
   m.def("set_scratch_reuse", &set_scratch_reuse);
+  m.def("set_batched_expansion", &set_batched_expansion);
   m.def("native_query_count", &native_query_count);
 
   py::class_<PyIndex>(m, "Index")
