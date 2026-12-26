@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6718.45it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 6309.66it/s]
+  0/3000 1s
+  250/3000 17s
+  500/3000 32s
+  750/3000 48s
+  1000/3000 59s
+  1250/3000 71s
+  1500/3000 82s
+  1750/3000 96s
+  2000/3000 108s
+  2250/3000 125s
+  2500/3000 138s
+  2750/3000 152s
+val
+  dense_fast     ndcg10=0.5151 [0.4897,0.5422] mrr=0.635 r50=0.553 judged10=0.52 ident=0.4876688821433894 (n=30) non=0.5168 svc=24.8ms
+  exact_lexical  ndcg10=0.4377 [0.4110,0.4642] mrr=0.568 r50=0.466 judged10=0.46 ident=0.46845489963919634 (n=30) non=0.4357 svc=1.0ms
+  hybrid_full    ndcg10=0.5167 [0.4919,0.5414] mrr=0.644 r50=0.710 judged10=0.54 ident=0.47007772250228125 (n=30) non=0.5197 svc=25.6ms
+  hybrid_light   ndcg10=0.5138 [0.4891,0.5384] mrr=0.646 r50=0.696 judged10=0.54 ident=0.491001171430524 (n=30) non=0.5153 svc=24.6ms
+  hybrid_rerank  ndcg10=0.5494 [0.5241,0.5733] mrr=0.680 r50=0.710 judged10=0.56 ident=0.4944880165362885 (n=30) non=0.5530 svc=122.0ms
+test
+  dense_fast     ndcg10=0.4981 [0.4790,0.5170] mrr=0.618 r50=0.544 judged10=0.51 ident=0.5029611190769034 (n=67) non=0.4977 svc=24.8ms
+  exact_lexical  ndcg10=0.4435 [0.4233,0.4620] mrr=0.555 r50=0.487 judged10=0.47 ident=0.48292545298774336 (n=67) non=0.4406 svc=1.0ms
+  hybrid_full    ndcg10=0.5070 [0.4878,0.5254] mrr=0.633 r50=0.710 judged10=0.53 ident=0.5146616389838479 (n=67) non=0.5065 svc=26.0ms
+  hybrid_light   ndcg10=0.5052 [0.4861,0.5238] mrr=0.631 r50=0.697 judged10=0.53 ident=0.5030349584449422 (n=67) non=0.5053 svc=25.0ms
+  hybrid_rerank  ndcg10=0.5393 [0.5208,0.5570] mrr=0.664 r50=0.710 judged10=0.56 ident=0.5788674293602541 (n=67) non=0.5365 svc=121.1ms

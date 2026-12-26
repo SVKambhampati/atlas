@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6606.46it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 7664.90it/s]
+exact_lexical  capacity  7467.9 qps  p50    0.4  p95    1.2 ms
+dense_fast     capacity   202.6 qps  p50   19.7  p95   23.2 ms
+hybrid_light   capacity   159.3 qps  p50   25.1  p95   29.2 ms
+hybrid_full    capacity   132.2 qps  p50   29.9  p95   35.2 ms
+hybrid_rerank  capacity    37.7 qps  p50  101.0  p95  153.5 ms
+base rate 26.4

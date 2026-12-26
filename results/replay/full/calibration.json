@@ -1,0 +1,37 @@
+{
+  "workers": 4,
+  "plans": {
+    "exact_lexical": {
+      "capacity_qps": 7467.9,
+      "p50_ms": 0.39154199998847616,
+      "p95_ms": 1.2312500000462023,
+      "n": 149358
+    },
+    "dense_fast": {
+      "capacity_qps": 202.55,
+      "p50_ms": 19.70125000002554,
+      "p95_ms": 23.21133300006295,
+      "n": 4051
+    },
+    "hybrid_light": {
+      "capacity_qps": 159.3,
+      "p50_ms": 25.07018699998298,
+      "p95_ms": 29.217332999792234,
+      "n": 3186
+    },
+    "hybrid_full": {
+      "capacity_qps": 132.25,
+      "p50_ms": 29.9299999996947,
+      "p95_ms": 35.193533199890226,
+      "n": 2645
+    },
+    "hybrid_rerank": {
+      "capacity_qps": 37.7,
+      "p50_ms": 100.99975000002814,
+      "p95_ms": 153.50980615016852,
+      "n": 754
+    }
+  },
+  "base_rate": 26.4,
+  "rule": "base = 0.7 x hybrid_rerank closed-loop capacity"
+}

@@ -34,10 +34,12 @@ def out_dir(cfg_name):
     return d
 
 
-def calibrate(eng, qs, workers, seconds=6.0):
+def calibrate(eng, qs, workers, seconds=20.0):
     """Closed-loop capacity and p95 service per plan with `workers` concurrent requests."""
     res = {}
     for plan in PLANS:
+        for q in qs[:8]:  # warm caches/allocators so the window measures steady state
+            eng.execute(plan, q, time.perf_counter() + 60)
         lat, stop, lock = [], time.perf_counter() + seconds, threading.Lock()
 
         def work(seed):
