@@ -1,6 +1,6 @@
 """ESCI (US, task-1 "small" version) -> catalog, queries, qrels, manifest.
 
-Decisions (also in docs/DATA.md):
+Decisions (also in docs/EVALUATION.md):
 * Official test split is never mixed with dev. Dev queries are split train/val grouped by
   normalized query text, so the same query string never lands in both.
 * Query samples are drawn uniformly (seeded) from each pool, independent of labels/models.
