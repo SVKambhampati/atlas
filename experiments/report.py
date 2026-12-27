@@ -73,13 +73,14 @@ def native_section(name):
     fa = inter["failure_analysis"]
     lines = [
         "## 1. Custom HNSW vs FAISS at matched recall",
-        f"Selection on validation queries from the sweep [{rel(sweep_f)}]({rel(sweep_f)}); timing on 1,000 test queries "
+        f"Configurations selected on validation queries from the sweep `{json.loads(inter_f.read_text())['sweep']}`; "
+        f"curves below from [{rel(sweep_f)}]({rel(sweep_f)}); timing on 1,000 test queries "
         f"with both indexes in one process, alternating queries ([{rel(inter_f)}]({rel(inter_f)})). Latency includes equal "
         "Python-binding overhead for both engines. Build is single-threaded for both.",
         "", md_table(tab), "",
         "![recall vs latency](figures/1_recall_vs_latency.png)", "",
-        "Sweep curves (faint) come from sequential child processes and are noisier than the starred interleaved points; "
-        "custom-engine sweep latencies predate batched expansion (the graph and recall are unchanged by it).", "",
+        "Sweep curves (faint) come from sequential child processes, one engine at a time, and are noisier than the starred "
+        "interleaved points.", "",
         f"**ANN failure analysis** (custom, M={fa['config']['M']}, efC={fa['config']['efc']}, ef={fa['config']['ef']}): "
         f"{fa['queries_with_lost_useful_product']} of {fa['test_queries']} test queries lost at least one Exact/Substitute "
         f"product that exact search had in its top 10; {fa['useful_lost_by_ann']} of {fa['useful_in_exact_top10']} "

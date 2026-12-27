@@ -1,0 +1,71 @@
+.venv/bin/python experiments/demo.py --config full search "dewalt 20v max battery"
+
+=== [LIVE] search: 'dewalt 20v max battery' ======================================
+policy=learned  chosen=dense_fast  remaining=100.0ms  queue_depth=0
+reason: highest predicted NDCG among 4 feasible plans (ties within 0.01 -> cheapest)
+  exact_lexical  quality= 0.431  p95=    2.7ms  eligible
+  dense_fast     quality=  0.56  p95=   37.3ms  eligible
+  hybrid_light   quality= 0.546  p95=   32.6ms  eligible
+  hybrid_full    quality= 0.563  p95=   43.8ms  eligible
+  hybrid_rerank  quality= 0.566  p95=  153.6ms  rejected: predicted p95 exceeds remaining deadline
+executed in 11.6ms  stages={'embed': 11.3, 'ann': 0.2, 'fusion': 0.0}  fallback=None
+  #1 DEWALT 20V/60V MAX Batteries, Premium, 6.0-Ah, 2-Pack (DCB60 lex_rank=None dense_rank=1 rrf=0.0164 rerank=None
+  #2 DEWALT FLEXVOLT 20V/60V MAX Battery, 12.0-Ah (DCB612)        lex_rank=None dense_rank=2 rrf=0.0161 rerank=None
+  #3 DEWALT 20V MAX Battery, Compact 2.0Ah Double Pack (DCB203-2) lex_rank=None dense_rank=3 rrf=0.0159 rerank=None
+  #4 DEWALT 20V Max XR 20V Battery, 5.0-Ah, 2-Pack (DCB205-2)     lex_rank=None dense_rank=4 rrf=0.0156 rerank=None
+  #5 DEWALT 20V MAX Battery, Premium 4.0Ah (DCB204)               lex_rank=None dense_rank=5 rrf=0.0154 rerank=None
+.venv/bin/python experiments/demo.py --config full load "gift for a dad who likes camping"
+
+=== [RECORDED] load snapshots from 20261227-094447 (learned policy, primary burst trace) 
+
+=== [LIVE] decision for 'gift for a dad who likes camping' under the calm snapshot (t=0.0s) 
+policy=learned  chosen=hybrid_light  remaining=99.8ms  queue_depth=0
+reason: highest predicted NDCG among 4 feasible plans (ties within 0.01 -> cheapest)
+  exact_lexical  quality= 0.403  p95=    3.5ms  eligible
+  dense_fast     quality= 0.443  p95=   38.6ms  eligible
+  hybrid_light   quality= 0.479  p95=   25.7ms  eligible
+  hybrid_full    quality= 0.447  p95=   72.0ms  eligible
+  hybrid_rerank  quality= 0.443  p95=  170.2ms  rejected: predicted p95 exceeds remaining deadline
+
+=== [LIVE] decision for 'gift for a dad who likes camping' under the burst snapshot (t=32.5s) 
+policy=learned  chosen=exact_lexical  remaining=18.7ms  queue_depth=37
+reason: highest predicted NDCG among 1 feasible plans (ties within 0.01 -> cheapest)
+  exact_lexical  quality= 0.403  p95=    2.5ms  eligible
+  dense_fast     quality= 0.443  p95=   26.4ms  rejected: predicted p95 exceeds remaining deadline
+  hybrid_light   quality= 0.479  p95=   40.9ms  rejected: predicted p95 exceeds remaining deadline
+  hybrid_full    quality= 0.447  p95=   29.0ms  rejected: predicted p95 exceeds remaining deadline
+  hybrid_rerank  quality= 0.443  p95=  194.6ms  rejected: predicted p95 exceeds remaining deadline
+
+Same query text, different recorded load: any change in plan comes only from load features.
+.venv/bin/python experiments/demo.py --config full compare
+
+=== [RECORDED] primary burst trace, test queries, run 20261227-094447 ================
+                     deadline_miss_rate    p99_ms  ndcg_deadline_aware  ndcg_completed  goodput_qps
+policy                                                                                             
+heuristic                        0.0083   99.1433               0.4793          0.4835      69.7909
+fixed:exact_lexical              0.0000    6.2533               0.4425          0.4425      70.3763
+fixed:hybrid_light               0.1452  105.0509               0.4115          0.4777      60.1606
+fixed:dense_fast                 0.1519  108.1931               0.4079          0.4764      59.6824
+learned                          0.2149  112.1104               0.3770          0.4756      55.2137
+fixed:hybrid_full                0.2458  108.8593               0.3616          0.4715      53.0734
+fixed:hybrid_rerank              0.2654  115.8669               0.3528          0.4724      51.7133
+
+learned policy missed 2409 of 11181 requests; by reason:
+why
+late:                            1417
+rejected:deadline_unreachable     992
+
+=== [RECORDED] cheaper plan lost relevance: 'coral sweaters for women' served by exact_lexical at t=33.2s 
+NDCG@10 served=0.000 vs hybrid_rerank offline=0.893; reason: highest predicted NDCG among 1 feasible plans (ties within 0.01 -> cheapest)
+  served:
+    [-] Funny Dental Ugly Christmas Sweaters Sweatshirt
+    [-] Asvivid Soft Criss Cross V Neck Knit Sweaters for Women Fall Trendy Open Back Wo
+    [-] shermie Women's Pullover Sweaters Long Sleeve Crewneck Cute Heart Knitted Sweate
+    [-] Asvivid Solid Button Cowl Neck Chunky Sweaters for Women Lightweight Asymmetrica
+    [-] Just Love Kimono Robe Bath Robes for Women 6311-Coral-L
+  hybrid_rerank:
+    [S] Cardigans for Women Long Sleeve Cardigan Knit Snap Button Sweater Regular & Plus
+    [E] Amazon Essentials Women's 100% Cotton Long-Sleeve V-Neck Sweater, Coral, Large
+    [E] Amazon Essentials Women's 100% Cotton Crewneck Sweater, Coral, Medium
+    [E] Amazon Essentials Women's Long-Sleeve 100% Cotton Cable Crewneck Sweater, Coral,
+    [S] Cielo Women's Soft Solid Colored Open Front 3/4 Sleeve Cardigan Coral Medium

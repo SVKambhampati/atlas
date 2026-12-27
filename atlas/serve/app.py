@@ -43,9 +43,13 @@ def load():
     eng = Engine(cfg)
     cal = cfg["dir"].parent.parent / "results" / "replay" / name / "calibration.json"
     priors = {p: v["p95_ms"] for p, v in json.loads(cal.read_text())["plans"].items()} if cal.exists() else {}
-    pol = make_policy(os.environ.get("ATLAS_POLICY", "learned"), cfg, name)
+    # Default = the policy that won the load replay (reports/RESULTS.md §4); ATLAS_POLICY=learned to compare.
+    pol = make_policy(os.environ.get("ATLAS_POLICY", "heuristic"), cfg, name)
     srv = Server(eng, pol, priors, workers=int(os.environ.get("ATLAS_WORKERS", 4)), queue_cap=64)
     srv.keep_records = False
+    for _ in range(3):  # warm every plan so /ready means "first request is not a cold start"
+        for p in priors or ("exact_lexical",):
+            eng.execute(p, "warm up query", time.perf_counter() + 5)
     STATE.update(cfg=cfg, engine=eng, server=srv, policy=pol, config=name)
 
 

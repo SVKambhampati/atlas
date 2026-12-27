@@ -47,6 +47,8 @@ def print_decision(d, f):
 
 
 def cmd_search(cfg, name, query, engine):
+    for p in PLANS:  # warm models and caches so the timed call is not a cold start
+        engine.execute(p, "warm up query", time.perf_counter() + 5)
     banner("LIVE", f"search: {query!r}")
     pol = make_policy("learned", cfg, name)
     stats = RollingStats(priors(name))
@@ -88,11 +90,14 @@ def cmd_load(cfg, name, query, engine):
 def cmd_compare(cfg, name, engine):
     run_dir, summ = latest_run(name)
     banner("RECORDED", f"primary burst trace, test queries, run {run_dir.name}")
-    df = pd.DataFrame([s for s in summ if s["exp"] == "primary"])
+    df = pd.DataFrame([s for s in summ if s["exp"] == "primary" and s.get("valid", True)])  # invalid attempts excluded
     g = df.groupby("policy")[["deadline_miss_rate", "p99_ms", "ndcg_deadline_aware", "ndcg_completed", "goodput_qps"]]
     print(g.mean().round(4).sort_values("ndcg_deadline_aware", ascending=False).to_string())
     rec = pd.read_parquet(run_dir / "records.parquet")
     rec = rec[rec.exp == "primary"]
+    if "attempt" in rec:  # keep records of valid attempts only
+        valid = {(x["policy"], x["run"], x.get("attempt", 0)) for x in summ if x["exp"] == "primary" and x.get("valid", True)}
+        rec = rec[[(p, r, a) in valid for p, r, a in zip(rec.policy, rec.run, rec.attempt)]]
     miss = rec[(rec.policy == "learned") & (rec.status != "ok")]
     print(f"\nlearned policy missed {len(miss)} of {(rec.policy == 'learned').sum()} requests; by reason:")
     print(miss.assign(why=miss.status + ":" + miss.reason.fillna("")).why.value_counts().head().to_string())
