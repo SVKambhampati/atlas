@@ -14,6 +14,7 @@ The fixed reference is chosen on VALIDATION queries before any test replay.
 """
 import argparse
 import json
+import os
 import random
 import threading
 import time
@@ -60,6 +61,14 @@ def calibrate(eng, qs, workers, seconds=20.0):
         print(f"{plan:14s} capacity {res[plan]['capacity_qps']:7.1f} qps  p50 {res[plan]['p50_ms']:6.1f}  "
               f"p95 {res[plan]['p95_ms']:6.1f} ms", flush=True)
     return res
+
+
+def wait_for_quiet_machine(max_load, max_wait_s=1800):
+    """Other tenants on this laptop can swamp the CPU; start a timed run only once the 1-min load average
+    has settled. Gives up after max_wait_s (the run's lag check still decides validity)."""
+    t0 = time.time()
+    while os.getloadavg()[0] > max_load and time.time() - t0 < max_wait_s:
+        time.sleep(10)
 
 
 def primary_phases(base):
@@ -133,6 +142,9 @@ def main():
     ap.add_argument("--retention", type=float, default=0.95)
     ap.add_argument("--max-miss", type=float, default=0.01, help="feasible = deadline miss rate <= this")
     ap.add_argument("--runs", type=int, default=3)
+    ap.add_argument("--max-lag-ms", type=float, default=10.0, help="run is valid if generator p99 lag <= this")
+    ap.add_argument("--attempts", type=int, default=3, help="retries for an invalid run (all attempts are kept)")
+    ap.add_argument("--max-load", type=float, default=8.0, help="wait for 1-min load avg below this before a run")
     a = ap.parse_args()
     cfg = config.load(a.config)
     d = out_dir(a.config)
@@ -214,16 +226,23 @@ def main():
         for p in PLANS:
             eng.execute(p, "warm up query", time.perf_counter() + 5)
         kw = {k: j[k] for k in ("faults", "fault_window", "saturate") if k in j}
-        recs, info = one_run(eng, j["policy"], cfg, a.config, j["phases"], test, j["kind"], j["seed"], priors,
-                             a.workers, a.deadline_ms, **kw)
-        s = summarize(recs, info, a.deadline_ms, quality)
         tag = {k: j[k] for k in ("exp", "policy", "run", "kind", "seed")} | ({"mult": j["mult"]} if "mult" in j else {})
-        summaries.append({**tag, **s})
-        all_rows += slim(recs, tag)
-        series[f"{j['exp']}|{j['policy']}|{j['run']}"] = info["queue_depth_series"]
-        print(f"[{i + 1}/{len(jobs)}] {j['exp']:22s} {j['policy']:22s} run{j['run']} miss {s['deadline_miss_rate']:.3f} "
-              f"p99 {s['p99_ms']:.0f}ms aware {s['ndcg_deadline_aware']:.4f} completed {s['ndcg_completed']:.4f} "
-              f"lag99 {s['sched_lag_ms_p99']:.1f}ms plans {s['plans']}", flush=True)
+        for attempt in range(a.attempts):
+            wait_for_quiet_machine(a.max_load)
+            recs, info = one_run(eng, j["policy"], cfg, a.config, j["phases"], test, j["kind"], j["seed"], priors,
+                                 a.workers, a.deadline_ms, **kw)
+            s = summarize(recs, info, a.deadline_ms, quality)
+            # Valid = the open-loop generator delivered the schedule. Invalid attempts are kept and reported.
+            s |= {"attempt": attempt, "valid": s["sched_lag_ms_p99"] <= a.max_lag_ms, "load_avg_1m": os.getloadavg()[0]}
+            summaries.append({**tag, **s})
+            all_rows += slim(recs, {**tag, "attempt": attempt})
+            series[f"{j['exp']}|{j['policy']}|{j['run']}|{attempt}"] = info["queue_depth_series"]
+            print(f"[{i + 1}/{len(jobs)}] {j['exp']:22s} {j['policy']:22s} run{j['run']} try{attempt} "
+                  f"{'VALID  ' if s['valid'] else 'INVALID'} miss {s['deadline_miss_rate']:.3f} "
+                  f"p99 {s['p99_ms']:.0f}ms aware {s['ndcg_deadline_aware']:.4f} completed {s['ndcg_completed']:.4f} "
+                  f"lag99 {s['sched_lag_ms_p99']:.1f}ms plans {s['plans']}", flush=True)
+            if s["valid"]:
+                break
     (rd / "summaries.json").write_text(json.dumps(summaries, indent=2, default=str))
     pd.DataFrame(all_rows).to_parquet(rd / "records.parquet", index=False)
     (rd / "queue_series.json").write_text(json.dumps(series))

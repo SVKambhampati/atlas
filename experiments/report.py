@@ -150,7 +150,14 @@ def load_runs(name):
         df["run_dir"] = r.name
         recs.append(df)
         series.update({f"{r.name}|{k}": v for k, v in json.loads((r / "queue_series.json").read_text()).items()})
-    return pd.DataFrame(summ), pd.concat(recs, ignore_index=True), series
+    S, R = pd.DataFrame(summ), pd.concat(recs, ignore_index=True)
+    for df in (S, R):
+        if "attempt" not in df:
+            df["attempt"] = 0
+    S["valid"] = S["valid"].fillna(True).astype(bool) if "valid" in S else True
+    keys = ["run_dir", "exp", "policy", "run", "attempt"]
+    R = R.merge(S.loc[S.valid, keys], on=keys)  # records of valid attempts only
+    return S[S.valid].reset_index(drop=True), R, series, S[~S.valid].reset_index(drop=True)
 
 
 def replay_section(name, cfg):
@@ -158,7 +165,7 @@ def replay_section(name, cfg):
     cal = json.loads((rd / "calibration.json").read_text())
     ref = json.loads((rd / "reference.json").read_text())
     off = json.loads((ROOT / "results" / "offline" / name / "summary.json").read_text())["test"]
-    S, R, series = load_runs(name)
+    S, R, series, invalid = load_runs(name)
     quality = quality_lookup(cfg)
     R["ndcg"] = [quality(q, json.loads(t)) if s in ("ok", "late") else None for q, t, s in zip(R.qid, R.top, R.status)]
     R["aware"] = np.where(R.status == "ok", R.ndcg.fillna(0.0).astype(float), 0.0)
@@ -171,6 +178,13 @@ def replay_section(name, cfg):
            f"**Fixed reference (chosen on validation before the test replay): `{ref['reference']}`** — {ref['why']}. "
            f"Feasible fixed plans on validation: {ref['feasible'] or 'none'}. Unconstrained best offline plan: "
            f"`{ref['unconstrained_best_offline_val']}`.", ""]
+    if len(invalid):
+        out += [f"**Invalid attempts (excluded from every aggregate below, listed here):** {len(invalid)}. A run is valid "
+                "only if the open-loop generator's p99 scheduling lag is ≤ 10 ms (otherwise the offered load was not the "
+                "scheduled load, typically because other processes saturated this shared laptop). Each invalid run was "
+                "retried with the same seed.", "",
+                md_table(invalid[["exp", "policy", "run", "attempt", "sched_lag_ms_p99", "load_avg_1m", "deadline_miss_rate"]]
+                         .round(3)), ""]
 
     P = S[S.exp == "primary"]
     if len(P):
@@ -272,7 +286,8 @@ def timeline_figure(Rp, series, refp):
         done = d[d.status.isin(["ok", "late"])]
         p99 = done.groupby("sec").latency_ms.quantile(0.99)
         axes[0].plot(p99.index, p99.values, label=p)
-        key = next((k for k in series if k.endswith(f"primary|{p}|0")), None)
+        rdir, att = (d.run_dir.iloc[0], int(d.attempt.iloc[0])) if len(d) else (None, 0)
+        key = next((k for k in (f"{rdir}|primary|{p}|0|{att}", f"{rdir}|primary|{p}|0") if k in series), None)
         if key:
             s = np.array(series[key])
             axes[1].plot(s[:, 0], s[:, 1], label=p, lw=0.8)

@@ -1,10 +1,11 @@
-build*/
+/build*/
 .venv/
-data/
-models/
-artifacts/
+/data/
+/models/
+/artifacts/
 *.so
 __pycache__/
 *.pyc
 .pytest_cache/
 results/raw/*.idx
+results/replay/**/records.parquet

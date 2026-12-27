@@ -2,6 +2,8 @@
 CONFIG ?= laptop
 PY := .venv/bin/python
 JOBS ?= 8
+# Models are pinned and cached after `make embed`; everything else runs without touching the HF Hub.
+export HF_HUB_OFFLINE ?= 1
 
 .PHONY: setup build test sanitize tsan smoke data embed index bench-native bench-micro offline traces train calibrate reference replay extras report demo serve ci
 
@@ -31,7 +33,7 @@ smoke: build      ## offline: 1K seeded synthetic vectors, no data or model down
 data:             ## ESCI -> catalog/queries/qrels/manifest (raw parquet in data/raw)
 	$(PY) -m atlas.data.prepare --config $(CONFIG)
 embed:            ## bge-small embeddings (checkpointed)
-	$(PY) -m atlas.data.embed --config $(CONFIG)
+	HF_HUB_OFFLINE=0 $(PY) -m atlas.data.embed --config $(CONFIG)  # first run downloads pinned models
 index:            ## Tantivy BM25 + custom HNSW snapshot
 	$(PY) -m atlas.build_index --config $(CONFIG)
 bench-native:     ## custom vs FAISS sweep on identical vectors

@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6144.39it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 6110.33it/s]
+[1/21] primary                heuristic              run2 try0 VALID   miss 0.007 p99 99ms aware 0.4821 completed 0.4865 lag99 1.7ms plans {'hybrid_full': 8, 'dense_fast': 2355, 'hybrid_light': 215, 'exact_lexical': 1104}
+[2/21] primary                heuristic              run0 try0 VALID   miss 0.005 p99 98ms aware 0.4833 completed 0.4857 lag99 1.8ms plans {'hybrid_full': 1494, 'hybrid_light': 146, 'dense_fast': 926, 'exact_lexical': 1169}
+[3/21] primary                fixed:exact_lexical    run2 try0 VALID   miss 0.000 p99 6ms aware 0.4434 completed 0.4434 lag99 0.9ms plans {'exact_lexical': 3682}
+[4/21] primary                fixed:hybrid_rerank    run0 try0 VALID   miss 0.237 p99 109ms aware 0.3695 completed 0.4732 lag99 2.6ms plans {'hybrid_rerank': 3701}
+[5/21] primary                fixed:hybrid_light     run1 try0 VALID   miss 0.152 p99 106ms aware 0.4077 completed 0.4766 lag99 8.7ms plans {'hybrid_light': 3747}
+[6/21] primary                learned                run1 try0 VALID   miss 0.331 p99 111ms aware 0.3310 completed 0.4866 lag99 7.9ms plans {'hybrid_light': 474, 'hybrid_full': 638, 'dense_fast': 1133, 'exact_lexical': 676}
+[7/21] primary                fixed:dense_fast       run2 try0 VALID   miss 0.145 p99 107ms aware 0.4093 completed 0.4749 lag99 1.9ms plans {'dense_fast': 3657}
+[8/21] primary                fixed:hybrid_rerank    run2 try0 INVALID miss 0.322 p99 133ms aware 0.3226 completed 0.4772 lag99 106.4ms plans {'hybrid_rerank': 3595}
+[8/21] primary                fixed:hybrid_rerank    run2 try1 VALID   miss 0.299 p99 127ms aware 0.3331 completed 0.4733 lag99 2.1ms plans {'hybrid_rerank': 3642}
+[9/21] primary                learned                run0 try0 VALID   miss 0.151 p99 111ms aware 0.4054 completed 0.4715 lag99 3.4ms plans {'dense_fast': 1193, 'hybrid_full': 665, 'hybrid_light': 437, 'exact_lexical': 1369}
+[10/21] primary                heuristic              run1 try0 VALID   miss 0.012 p99 100ms aware 0.4724 completed 0.4783 lag99 2.1ms plans {'hybrid_full': 1519, 'hybrid_light': 327, 'dense_fast': 651, 'exact_lexical': 1263}
+[11/21] primary                fixed:hybrid_full      run2 try0 VALID   miss 0.241 p99 108ms aware 0.3620 completed 0.4709 lag99 2.1ms plans {'hybrid_full': 3664}
+[12/21] primary                fixed:hybrid_full      run1 try0 INVALID miss 0.222 p99 107ms aware 0.3775 completed 0.4712 lag99 26.7ms plans {'hybrid_full': 3692}
+[12/21] primary                fixed:hybrid_full      run1 try1 VALID   miss 0.244 p99 108ms aware 0.3613 completed 0.4706 lag99 1.9ms plans {'hybrid_full': 3739}
+[13/21] primary                fixed:dense_fast       run0 try0 VALID   miss 0.150 p99 107ms aware 0.4107 completed 0.4775 lag99 2.1ms plans {'dense_fast': 3700}
+[14/21] primary                fixed:hybrid_rerank    run1 try0 VALID   miss 0.261 p99 111ms aware 0.3559 completed 0.4707 lag99 2.2ms plans {'hybrid_rerank': 3733}
+[15/21] primary                fixed:hybrid_light     run0 try0 VALID   miss 0.136 p99 105ms aware 0.4172 completed 0.4801 lag99 1.8ms plans {'hybrid_light': 3732}
+[16/21] primary                fixed:hybrid_light     run2 try0 VALID   miss 0.147 p99 105ms aware 0.4096 completed 0.4763 lag99 1.8ms plans {'hybrid_light': 3677}
+[17/21] primary                fixed:exact_lexical    run1 try0 VALID   miss 0.000 p99 6ms aware 0.4414 completed 0.4414 lag99 0.5ms plans {'exact_lexical': 3764}
+[18/21] primary                fixed:dense_fast       run1 try0 VALID   miss 0.160 p99 110ms aware 0.4038 completed 0.4768 lag99 2.1ms plans {'dense_fast': 3716}
+[19/21] primary                fixed:exact_lexical    run0 try0 INVALID miss 0.014 p99 8ms aware 0.4364 completed 0.4426 lag99 138.8ms plans {'exact_lexical': 3682}
+[19/21] primary                fixed:exact_lexical    run0 try1 VALID   miss 0.000 p99 7ms aware 0.4428 completed 0.4428 lag99 1.8ms plans {'exact_lexical': 3735}
+[20/21] primary                fixed:hybrid_full      run0 try0 VALID   miss 0.252 p99 110ms aware 0.3615 completed 0.4729 lag99 2.1ms plans {'hybrid_full': 3698}
+[21/21] primary                learned                run2 try0 VALID   miss 0.163 p99 114ms aware 0.3944 completed 0.4686 lag99 3.6ms plans {'dense_fast': 1020, 'hybrid_light': 391, 'hybrid_full': 650, 'exact_lexical': 1543}
+/Users/shreyaskambhampati/Library/Application Support/Claude/scratch-workspaces/b0503915-b85d-4e41-92d8-c2e1d1c758cc/02812373-138d-4a58-874b-33e46fa50871/scratch-2026-12-25-3ee3ad/results/replay/full/20261227-094447
