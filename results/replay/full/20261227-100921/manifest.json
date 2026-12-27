@@ -1,0 +1,716 @@
+{
+  "timestamp": "2026-12-27T10:22:29",
+  "source": {
+    "commit": "371db670b0368f1c180c0e21ff3195dc6a163f60",
+    "dirty": false,
+    "source_sha1": "08d648ba6f26b8247e7f607e97ac2a84fca53ffa"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "os": "macOS-27.2-arm64-arm-64bit",
+    "cpu": "Apple M2 Pro",
+    "cores": 10,
+    "mem_bytes": "17179869184",
+    "python": "3.12.15"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "faiss-cpu": "1.16.1",
+    "torch": "2.16.0",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.27.1",
+    "tantivy": "0.27.0",
+    "scikit-learn": "1.10.0",
+    "fastapi": "0.168.5",
+    "atlas_simd": "neon"
+  },
+  "build": {
+    "ATLAS_AVX2": "OFF",
+    "ATLAS_SANITIZE": "OFF",
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+    "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+    "CMAKE_CXX_FLAGS_RELEASE-ADVANCED": "1"
+  },
+  "config": "full",
+  "workers": 4,
+  "deadline_ms": 100.0,
+  "base_rate": 26.4,
+  "calibration": {
+    "workers": 4,
+    "plans": {
+      "exact_lexical": {
+        "capacity_qps": 7467.9,
+        "p50_ms": 0.39154199998847616,
+        "p95_ms": 1.2312500000462023,
+        "n": 149358
+      },
+      "dense_fast": {
+        "capacity_qps": 202.55,
+        "p50_ms": 19.70125000002554,
+        "p95_ms": 23.21133300006295,
+        "n": 4051
+      },
+      "hybrid_light": {
+        "capacity_qps": 159.3,
+        "p50_ms": 25.07018699998298,
+        "p95_ms": 29.217332999792234,
+        "n": 3186
+      },
+      "hybrid_full": {
+        "capacity_qps": 132.25,
+        "p50_ms": 29.9299999996947,
+        "p95_ms": 35.193533199890226,
+        "n": 2645
+      },
+      "hybrid_rerank": {
+        "capacity_qps": 37.7,
+        "p50_ms": 100.99975000002814,
+        "p95_ms": 153.50980615016852,
+        "n": 754
+      }
+    },
+    "base_rate": 26.4,
+    "rule": "base = 0.7 x hybrid_rerank closed-loop capacity"
+  },
+  "phase": "extras",
+  "reference": "exact_lexical",
+  "runs": 3,
+  "jobs": [
+    {
+      "exp": "workload:repeated",
+      "policy": "heuristic",
+      "run": 0,
+      "kind": "repeated",
+      "seed": 4000,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "fault:dense_down",
+      "policy": "learned",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 5000,
+      "faults": {
+        "dense_unavailable": true
+      },
+      "fault_window": 10,
+      "phases": [
+        [
+          20,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "learned",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 0.5,
+      "phases": [
+        [
+          15,
+          13.2,
+          13.2
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "learned",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 2,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "heuristic",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 2,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "fault:cpu_saturation",
+      "policy": "heuristic",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 5000,
+      "saturate": {
+        "seconds": 10,
+        "threads": 8
+      },
+      "phases": [
+        [
+          20,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "fault:slow_rerank",
+      "policy": "fixed:exact_lexical",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 5000,
+      "faults": {
+        "slow_rerank_ms": 150.0
+      },
+      "fault_window": 10,
+      "phases": [
+        [
+          20,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "fault:slow_rerank",
+      "policy": "learned",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 5000,
+      "faults": {
+        "slow_rerank_ms": 150.0
+      },
+      "fault_window": 10,
+      "phases": [
+        [
+          20,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "fault:dense_down",
+      "policy": "fixed:exact_lexical",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 5000,
+      "faults": {
+        "dense_unavailable": true
+      },
+      "fault_window": 10,
+      "phases": [
+        [
+          20,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "workload:repeated",
+      "policy": "fixed:exact_lexical",
+      "run": 0,
+      "kind": "repeated",
+      "seed": 4000,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "workload:unique",
+      "policy": "heuristic",
+      "run": 0,
+      "kind": "unique",
+      "seed": 4000,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "workload:discovery",
+      "policy": "learned",
+      "run": 0,
+      "kind": "discovery",
+      "seed": 4000,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "fixed:exact_lexical",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 4,
+      "phases": [
+        [
+          15,
+          105.6,
+          105.6
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "fixed:exact_lexical",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 1,
+      "phases": [
+        [
+          15,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "fixed:hybrid_rerank",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 2,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "fault:cpu_saturation",
+      "policy": "fixed:exact_lexical",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 5000,
+      "saturate": {
+        "seconds": 10,
+        "threads": 8
+      },
+      "phases": [
+        [
+          20,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "workload:repeated",
+      "policy": "learned",
+      "run": 0,
+      "kind": "repeated",
+      "seed": 4000,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "fault:slow_rerank",
+      "policy": "heuristic",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 5000,
+      "faults": {
+        "slow_rerank_ms": 150.0
+      },
+      "fault_window": 10,
+      "phases": [
+        [
+          20,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "workload:discovery",
+      "policy": "heuristic",
+      "run": 0,
+      "kind": "discovery",
+      "seed": 4000,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "workload:unique",
+      "policy": "fixed:exact_lexical",
+      "run": 0,
+      "kind": "unique",
+      "seed": 4000,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "fault:cpu_saturation",
+      "policy": "learned",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 5000,
+      "saturate": {
+        "seconds": 10,
+        "threads": 8
+      },
+      "phases": [
+        [
+          20,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "workload:unique",
+      "policy": "learned",
+      "run": 0,
+      "kind": "unique",
+      "seed": 4000,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "workload:discovery",
+      "policy": "fixed:exact_lexical",
+      "run": 0,
+      "kind": "discovery",
+      "seed": 4000,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "workload:identifier",
+      "policy": "fixed:exact_lexical",
+      "run": 0,
+      "kind": "identifier",
+      "seed": 4000,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "primary",
+      "policy": "learned-noquery",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 2000,
+      "phases": [
+        [
+          15,
+          26.4,
+          26.4
+        ],
+        [
+          15,
+          26.4,
+          79.19999999999999
+        ],
+        [
+          8,
+          264.0,
+          264.0
+        ],
+        [
+          15,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "fault:dense_down",
+      "policy": "heuristic",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 5000,
+      "faults": {
+        "dense_unavailable": true
+      },
+      "fault_window": 10,
+      "phases": [
+        [
+          20,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "heuristic",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 0.5,
+      "phases": [
+        [
+          15,
+          13.2,
+          13.2
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "fixed:exact_lexical",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 0.5,
+      "phases": [
+        [
+          15,
+          13.2,
+          13.2
+        ]
+      ]
+    },
+    {
+      "exp": "primary",
+      "policy": "learned-noload",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 2000,
+      "phases": [
+        [
+          15,
+          26.4,
+          26.4
+        ],
+        [
+          15,
+          26.4,
+          79.19999999999999
+        ],
+        [
+          8,
+          264.0,
+          264.0
+        ],
+        [
+          15,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "fixed:hybrid_rerank",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 4,
+      "phases": [
+        [
+          15,
+          105.6,
+          105.6
+        ]
+      ]
+    },
+    {
+      "exp": "workload:identifier",
+      "policy": "learned",
+      "run": 0,
+      "kind": "identifier",
+      "seed": 4000,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "fixed:hybrid_rerank",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 1,
+      "phases": [
+        [
+          15,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "heuristic",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 1,
+      "phases": [
+        [
+          15,
+          26.4,
+          26.4
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "fixed:exact_lexical",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 2,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "heuristic",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 4,
+      "phases": [
+        [
+          15,
+          105.6,
+          105.6
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "learned",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 4,
+      "phases": [
+        [
+          15,
+          105.6,
+          105.6
+        ]
+      ]
+    },
+    {
+      "exp": "workload:identifier",
+      "policy": "heuristic",
+      "run": 0,
+      "kind": "identifier",
+      "seed": 4000,
+      "phases": [
+        [
+          15,
+          52.8,
+          52.8
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "fixed:hybrid_rerank",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 0.5,
+      "phases": [
+        [
+          15,
+          13.2,
+          13.2
+        ]
+      ]
+    },
+    {
+      "exp": "sweep",
+      "policy": "learned",
+      "run": 0,
+      "kind": "mixed",
+      "seed": 3000,
+      "mult": 1,
+      "phases": [
+        [
+          15,
+          26.4,
+          26.4
+        ]
+      ]
+    }
+  ],
+  "split": "test",
+  "cache": "disabled (no caches implemented)",
+  "objectives": {
+    "deadline_ms": 100.0,
+    "retention": 0.95,
+    "max_miss": 0.01
+  }
+}

@@ -236,17 +236,21 @@ def replay_section(name, cfg):
         ax.legend(fontsize=8)
         fig.tight_layout()
         fig.savefig(FIG / "2_aware_ndcg_vs_qps.png", dpi=150)
-        t = W.pivot_table(index="mult", columns="policy", values=["ndcg_deadline_aware", "deadline_miss_rate", "p99_ms"])
-        t.columns = [f"{a} | {b}" for a, b in t.columns]
+        t = W.sort_values(["mult", "policy"])[["mult", "offered_qps", "policy", "deadline_miss_rate", "p99_ms",
+                                                 "ndcg_deadline_aware", "fallback_rate"]]
         out += ["### Offered-load sweep (one 15 s run per point)", "", "![aware ndcg vs qps](figures/2_aware_ndcg_vs_qps.png)", "",
-                md_table(t.reset_index()), ""]
+                md_table(t), "",
+                "`fixed:hybrid_rerank` is not monotone in load: the engine skips rerank whenever the rolling rerank estimate "
+                "exceeds the remaining budget (`fallback_rate`). Near idle it reranks most requests and many land just past "
+                "100 ms; under load the estimate exceeds the budget, rerank is skipped (and, since skipped calls produce no "
+                "new rerank samples, stays skipped), so it degrades to fused hybrid results that finish in time.", ""]
     for prefix, title in (("workload:", "Workload mixes (2× base, one 15 s run each)"),
                           ("fault:", "Fault injection (fault active for the first 10 s of 20 s at 1× base)")):
         X = S[S.exp.str.startswith(prefix)]
         if not len(X):
             continue
         cols = ["exp", "policy", "deadline_miss_rate", "p99_ms", "ndcg_deadline_aware", "ndcg_completed", "fallback_rate", "plans"]
-        X = X[cols].copy()
+        X = X[cols].sort_values(["exp", "policy"]).copy()
         X["plans"] = X.plans.map(lambda d: ", ".join(f"{k}:{v}" for k, v in sorted(d.items())))
         if prefix == "fault:":
             X["recovery_s"] = [recovery_time(R[(R.exp == e) & (R.policy == p)]) for e, p in zip(X.exp, X.policy)]
