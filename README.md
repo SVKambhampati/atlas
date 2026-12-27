@@ -108,7 +108,7 @@ Docs: [memo](docs/MEMO.md) · [demo script](docs/DEMO.md) · [engine](docs/ENGIN
 ## What was not verified
 
 - One machine (M2 Pro, macOS), shared with other workloads. The replay keeps only runs whose load-generator
-  p99 lag is ≤ 10 ms, and lists the rejected attempts. Linux, x86 and the AVX2 path were built but not benchmarked.
+  p99 lag is ≤ 10 ms, and lists the rejected attempts. Linux and x86 were not tested: the AVX2 kernel compiles only on x86, so it was neither built nor run here.
 - 100K products, not the full 1.8M catalog: disk budget, see [docs/PLAN.md](docs/PLAN.md). Filler products are random,
   unjudged catalog items.
 - The workload, fault and sweep experiments are single runs, without confidence intervals.
